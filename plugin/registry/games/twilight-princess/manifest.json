@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "gameId": "twilight-princess",
+  "requiresStateSchema": 2,
+  "title": "The Legend of Zelda: Twilight Princess",
+  "capabilities": [
+    "location",
+    "stats",
+    "map_2d",
+    "objectives"
+  ],
+  "items": {},
+  "locations": {
+    "menus": {
+      "name": "Menus"
+    },
+    "hyrule-field": {
+      "name": "Hyrule Field"
+    },
+    "ordon-village": {
+      "name": "Ordon Village"
+    },
+    "ordon-ranch": {
+      "name": "Ordon Ranch"
+    },
+    "ordon-spring": {
+      "name": "Ordon Spring"
+    },
+    "bos-house": {
+      "name": "Bo's House"
+    },
+    "seras-sundries": {
+      "name": "Sera's Sundries"
+    },
+    "jaggles-house": {
+      "name": "Jaggle's House"
+    },
+    "links-house": {
+      "name": "Link's House"
+    },
+    "rusls-house": {
+      "name": "Rusl's House"
+    },
+    "faron-woods": {
+      "name": "Faron Woods"
+    },
+    "faron-woods-cave": {
+      "name": "Faron Woods Cave"
+    },
+    "coros-house": {
+      "name": "Coro's House"
+    },
+    "lost-woods": {
+      "name": "Lost Woods"
+    },
+    "sacred-grove": {
+      "name": "Sacred Grove"
+    },
+    "sacred-grove-the-old-temple": {
+      "name": "Sacred Grove, the old temple"
+    },
+    "kakariko-village": {
+      "name": "Kakariko Village"
+    },
+    "kakariko-graveyard": {
+      "name": "Kakariko Graveyard"
+    },
+    "death-mountain-trail": {
+      "name": "Death Mountain Trail"
+    },
+    "hidden-village": {
+      "name": "Hidden Village"
+    },
+    "renados-sanctuary": {
+      "name": "Renado's Sanctuary"
+    },
+    "renados-sanctuary-basement": {
+      "name": "Renado's Sanctuary, basement"
+    },
+    "barnes-bombs": {
+      "name": "Barnes' Bombs"
+    },
+    "elde-inn": {
+      "name": "Elde Inn"
+    },
+    "malo-mart-kakariko-village": {
+      "name": "Malo Mart, Kakariko Village"
+    },
+    "lookout-tower": {
+      "name": "Lookout Tower"
+    },
+    "bomb-warehouse": {
+      "name": "Bomb Warehouse"
+    },
+    "abandoned-house": {
+      "name": "Abandoned House"
+    },
+    "goron-elders-hall": {
+      "name": "Goron Elder's Hall"
+    },
+    "castle-town": {
+      "name": "Castle Town"
+    },
+    "outside-castle-town-west": {
+      "name": "Outside Castle Town, west"
+    },
+    "outside-castle-town-south": {
+      "name": "Outside Castle Town, south"
+    },
+    "outside-castle-town-east": {
+      "name": "Outside Castle Town, east"
+    },
+    "castle-town-sewers": {
+      "name": "Castle Town Sewers"
+    },
+    "telmas-bar": {
+      "name": "Telma's Bar"
+    },
+    "secret-passage": {
+      "name": "Secret Passage"
+    },
+    "malo-mart-castle-town": {
+      "name": "Malo Mart, Castle Town"
+    },
+    "fanadis-palace": {
+      "name": "Fanadi's Palace"
+    },
+    "medical-clinic": {
+      "name": "Medical Clinic"
+    },
+    "agithas-castle": {
+      "name": "Agitha's Castle"
+    },
+    "goron-shop": {
+      "name": "Goron Shop"
+    },
+    "jovanis-house": {
+      "name": "Jovani's House"
+    },
+    "star-tent": {
+      "name": "STAR Tent"
+    },
+    "zoras-river": {
+      "name": "Zora's River"
+    },
+    "zoras-domain": {
+      "name": "Zora's Domain"
+    },
+    "upper-zoras-river": {
+      "name": "Upper Zora's River"
+    },
+    "fishing-hole": {
+      "name": "Fishing Hole"
+    },
+    "henas-cabin": {
+      "name": "Hena's Cabin"
+    },
+    "lake-hylia": {
+      "name": "Lake Hylia"
+    },
+    "lanayru-spring": {
+      "name": "Lanayru Spring"
+    },
+    "impazs-house": {
+      "name": "Impaz's House"
+    },
+    "gerudo-desert": {
+      "name": "Gerudo Desert"
+    },
+    "bulblin-camp": {
+      "name": "Bulblin Camp"
+    },
+    "mirror-chamber": {
+      "name": "Mirror Chamber"
+    },
+    "snowpeak": {
+      "name": "Snowpeak"
+    },
+    "forest-temple": {
+      "name": "Forest Temple"
+    },
+    "forest-temple-bosss-room": {
+      "name": "Forest Temple, boss's room"
+    },
+    "forest-temple-minibosss-room": {
+      "name": "Forest Temple, miniboss's room"
+    },
+    "goron-mines": {
+      "name": "Goron Mines"
+    },
+    "goron-mines-bosss-room": {
+      "name": "Goron Mines, boss's room"
+    },
+    "goron-mines-minibosss-room": {
+      "name": "Goron Mines, miniboss's room"
+    },
+    "lakebed-temple": {
+      "name": "Lakebed Temple"
+    },
+    "lakebed-temple-bosss-room": {
+      "name": "Lakebed Temple, boss's room"
+    },
+    "lakebed-temple-minibosss-room": {
+      "name": "Lakebed Temple, miniboss's room"
+    },
+    "arbiters-grounds": {
+      "name": "Arbiter's Grounds"
+    },
+    "arbiters-grounds-bosss-room": {
+      "name": "Arbiter's Grounds, boss's room"
+    },
+    "arbiters-grounds-minibosss-room": {
+      "name": "Arbiter's Grounds, miniboss's room"
+    },
+    "snowpeak-ruins": {
+      "name": "Snowpeak Ruins"
+    },
+    "snowpeak-ruins-bosss-room": {
+      "name": "Snowpeak Ruins, boss's room"
+    },
+    "snowpeak-ruins-minibosss-room": {
+      "name": "Snowpeak Ruins, miniboss's room"
+    },
+    "temple-of-time": {
+      "name": "Temple of Time"
+    },
+    "temple-of-time-bosss-room": {
+      "name": "Temple of Time, boss's room"
+    },
+    "temple-of-time-minibosss-room": {
+      "name": "Temple of Time, miniboss's room"
+    },
+    "city-in-the-sky": {
+      "name": "City in the Sky"
+    },
+    "city-in-the-sky-bosss-room": {
+      "name": "City in the Sky, boss's room"
+    },
+    "city-in-the-sky-minibosss-room": {
+      "name": "City in the Sky, miniboss's room"
+    },
+    "palace-of-twilight": {
+      "name": "Palace of Twilight"
+    },
+    "palace-of-twilight-throne-room": {
+      "name": "Palace of Twilight, throne room"
+    },
+    "palace-of-twilight-first-minibosss-room": {
+      "name": "Palace of Twilight, first miniboss's room"
+    },
+    "palace-of-twilight-second-minibosss-room": {
+      "name": "Palace of Twilight, second miniboss's room"
+    },
+    "palace-of-twilight-bosss-rooms": {
+      "name": "Palace of Twilight, boss's rooms"
+    },
+    "hyrule-castle": {
+      "name": "Hyrule Castle"
+    },
+    "hyrule-castle-throne-room": {
+      "name": "Hyrule Castle, throne room"
+    },
+    "hyrule-castle-outside": {
+      "name": "Hyrule Castle, outside"
+    },
+    "hyrule-castle-last-battle": {
+      "name": "Hyrule Castle, last battle"
+    },
+    "ice-cavern": {
+      "name": "Ice Cavern"
+    },
+    "cave-of-ordeals": {
+      "name": "Cave of Ordeals"
+    },
+    "kakariko-gorge-cavern": {
+      "name": "Kakariko Gorge Cavern"
+    },
+    "lake-hylia-cavern": {
+      "name": "Lake Hylia Cavern"
+    },
+    "goron-stockcave": {
+      "name": "Goron Stockcave"
+    },
+    "grotto-1": {
+      "name": "Grotto 1"
+    },
+    "grotto-2": {
+      "name": "Grotto 2"
+    },
+    "grotto-3": {
+      "name": "Grotto 3"
+    },
+    "grotto-4": {
+      "name": "Grotto 4"
+    },
+    "grotto-5": {
+      "name": "Grotto 5"
+    },
+    "bridge-of-eldin": {
+      "name": "Bridge of Eldin"
+    },
+    "great-bridge-of-hylia": {
+      "name": "Great Bridge of Hylia"
+    },
+    "howling-place": {
+      "name": "Howling Place"
+    },
+    "a-vision": {
+      "name": "A vision"
+    },
+    "a-memory-of-the-castle": {
+      "name": "A memory of the castle"
+    }
+  }
+}

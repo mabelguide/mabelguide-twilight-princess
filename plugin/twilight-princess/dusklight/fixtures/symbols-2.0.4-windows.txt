@@ -1,0 +1,5 @@
+build id 93cdde89-62e8-4e84-b28a-88d4f33c56a3 | manifest id 93cdde8962e84e84b28a88d4f33c56a301000000 | 465199 names
+0x2617588 2 ?g_Counter@@3Ucounter_class@@A
+0x24f1c28 2 ?g_GameModeManager@gamemode@dusk@@3VGameModeManager@12@A
+0x25b2698 2 ?g_dComIfG_gameInfo@@3VdComIfG_inf_c@@A
+0x259b7a8 2 ?mStayNo@dStage_roomControl_c@@2CA

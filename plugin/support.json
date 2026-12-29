@@ -1,0 +1,264 @@
+{
+  "gameId": "twilight-princess",
+  "title": "The Legend of Zelda: Twilight Princess",
+  "displayName": "Twilight Princess",
+  "builds": [
+    {
+      "id": "aad0366a4f5b2e630730914b1a348b73fa589ea2",
+      "label": "Dusklight 2.0.4, Linux",
+      "verification": "live_route"
+    },
+    {
+      "id": "a1329429e1211ddf067924e2d98021e2b00546cd",
+      "label": "Dusklight 2.0.3, Linux",
+      "verification": "live_route"
+    },
+    {
+      "id": "89decd93e862844eb28a88d4f33c56a3",
+      "label": "Dusklight 2.0.4, Windows (not run)",
+      "verification": "unit_only"
+    }
+  ],
+  "map": {
+    "status": "partial",
+    "assetSource": "local_files",
+    "geometry": "vector_surfaces",
+    "layers": "multi_floor",
+    "actors": {
+      "enemies": "none",
+      "npcs": "none",
+      "rivalsOrPlayers": "none"
+    }
+  },
+  "vitals": [
+    "hearts",
+    "rupees"
+  ],
+  "icons": "rom",
+  "reference": [],
+  "features": {
+    "map.render": {
+      "state": "no"
+    },
+    "map.outline": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.hybrid": {
+      "state": "no"
+    },
+    "map.tilt3d": {
+      "state": "no"
+    },
+    "map.rotate": {
+      "state": "no"
+    },
+    "map.heightShading": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.floors": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.floorNames": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.floorsBelow": {
+      "state": "no"
+    },
+    "map.wholeMap": {
+      "state": "no"
+    },
+    "map.everyArea": {
+      "state": "yes",
+      "seen": "On maps built from a real disc; not tapped on the real game"
+    },
+    "map.playerPosition": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.playerHeading": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.follow": {
+      "state": "yes"
+    },
+    "map.fogOfWar": {
+      "state": "no"
+    },
+    "map.secretAreasHidden": {
+      "state": "no"
+    },
+    "map.enemies": {
+      "state": "no"
+    },
+    "map.enemyPictures": {
+      "state": "no"
+    },
+    "map.enemyHealthBars": {
+      "state": "no"
+    },
+    "map.enemyTips": {
+      "state": "no"
+    },
+    "map.bosses": {
+      "state": "no"
+    },
+    "map.bossTips": {
+      "state": "no"
+    },
+    "map.people": {
+      "state": "no"
+    },
+    "map.rivals": {
+      "state": "no"
+    },
+    "map.items": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): Hyrule Castle, Arbiter's Grounds and Ordon Ranch"
+    },
+    "map.exits": {
+      "state": "yes",
+      "seen": "On maps built from a real disc; not tapped on the real game"
+    },
+    "map.stairLinks": {
+      "state": "no"
+    },
+    "map.pointsOfInterest": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): a Poe in Bulblin Camp; the rest on maps built from a real disc"
+    },
+    "map.clearsFound": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): a chest opened, and its pin ticked on the Map"
+    },
+    "map.nextMarked": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux): the key in Bulblin Camp"
+    },
+    "map.routes": {
+      "state": "no"
+    },
+    "map.notes": {
+      "state": "yes"
+    },
+    "items.carried": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "items.equipment": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "items.counts": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "items.vitals": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "items.level": {
+      "state": "no"
+    },
+    "items.gamePictures": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "items.details": {
+      "state": "no"
+    },
+    "items.whereToFind": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), from one shared save; not a row ticking"
+    },
+    "items.showOnMap": {
+      "state": "yes",
+      "seen": "On maps built from a real disc; not on the real game"
+    },
+    "missions.main": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), from four shared saves"
+    },
+    "missions.walkthrough": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), from four shared saves"
+    },
+    "missions.side": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), from one shared save; not a row ticking"
+    },
+    "missions.optionalBosses": {
+      "state": "no"
+    },
+    "missions.requirements": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), from four shared saves"
+    },
+    "missions.collectibles": {
+      "state": "yes",
+      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+    },
+    "missions.showOnMap": {
+      "state": "yes",
+      "seen": "On maps built from a real disc; not tapped on the real game"
+    },
+    "missions.timeline": {
+      "state": "no"
+    },
+    "ref.controls": {
+      "state": "no"
+    },
+    "ref.controllerPicture": {
+      "state": "no"
+    },
+    "ref.onScreen": {
+      "state": "no"
+    },
+    "ref.howToPlay": {
+      "state": "no"
+    },
+    "ref.moves": {
+      "state": "no"
+    },
+    "ref.moveButtons": {
+      "state": "no"
+    },
+    "ref.enemies": {
+      "state": "no"
+    },
+    "ref.enemyPictures": {
+      "state": "no"
+    },
+    "ref.enemyWeaknesses": {
+      "state": "no"
+    },
+    "ref.enemyFilters": {
+      "state": "no"
+    },
+    "ref.storySoFar": {
+      "state": "no"
+    },
+    "ref.backstory": {
+      "state": "no"
+    },
+    "ref.people": {
+      "state": "no"
+    },
+    "ref.fillsInAsYouPlay": {
+      "state": "no"
+    },
+    "chat.knowsYourGame": {
+      "state": "no"
+    },
+    "chat.suggestions": {
+      "state": "no"
+    },
+    "chat.hints": {
+      "state": "no"
+    }
+  }
+}

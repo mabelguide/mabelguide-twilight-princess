@@ -1,0 +1,5 @@
+build id a1329429e1211ddf067924e2d98021e2b00546cd | manifest id a1329429e1211ddf067924e2d98021e2b00546cd | 267711 names
+0x3551e24 2 _ZN20dStage_roomControl_c7mStayNoE
+0x34967a0 2 _ZN4dusk8gamemode17g_GameModeManagerE
+0x35bb270 2 g_Counter
+0x3564ea0 2 g_dComIfG_gameInfo

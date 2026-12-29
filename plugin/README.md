@@ -1,0 +1,133 @@
+# The Legend of Zelda: Twilight Princess
+
+<!-- gameslate:game-support:start -->
+
+| Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
+|---|---|---|---|---|---|---|---|
+| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+
+**2 stars: 44%**
+
+Map 14 of 32, Items 7 of 9, Missions 6 of 8, Manual 0 of 14, Chat 0 of 3
+
+<!-- gameslate:game-support:end -->
+
+## Builds & Asset Extraction
+
+The PC port Dusklight is read natively: 2.0.4 and 2.0.3 on Linux, and 2.0.4 on Windows. Each build is
+known by the id in its program, and its addresses come from its own symbol table
+(`plugin/twilight-princess/dusklight/builds.ts`). **The Windows build is built, not seen running:** its table is
+checked against its own debug file only. Any other release is refused, never guessed at. The GameCube
+game in an emulator isn't read yet; the save, the maps and the places here are written to serve it too.
+How a new release is taken in: `docs/dusklight-releases.md`.
+
+The maps are built from the player's own US GameCube disc image (a plain `.iso`, the one Dusklight plays
+from): 99 places, in a minute or two, and the pictures of the items, bugs and fish.
+
+Decomp search (2026-12-29): zeldaret/tp (CC0) is the game's decompilation, and TwilitRealm/dusklight (CC0) the
+port's source, built on it. Both are followed for layouts and meanings; the port's bundled mods carry no licence
+and nothing is taken from them.
+
+## Map
+
+Every place has a map of the ground Link can stand on, shaded by height, with water and lava. A
+dungeon has one for each of the game's own floors. Castle Town, Ordon Village, Zora's Domain, Bulblin
+Camp, Snowpeak and the Cave of Ordeals have one for each part the game loads by itself.
+
+Link is on it with the way he faces. Chests are marked and tick once opened. Doors are marked, a boss's
+apart, and each way out is named by the place it leads to: a tap opens that place's map.
+
+In a game known to be the original, the Map also marks what the lists below are of, where the player's disc puts it: loose
+Pieces of Heart and who gives one, Golden Bugs, Poes (once Link can turn wolf at will), howling stones, and
+the golden wolf each calls once it is howled at. Next's mark fits what stands there: a person, a fight or a thing.
+
+## Vitals, Inventory, Missions & Reference
+
+All of it is read from the save. It was compared on 2026-12-29 with the game's own item ring, Collection screen and
+lists, on Dusklight 2.0.4 for Linux, from four shared saves: a new game, Lakebed Temple and two in Hyrule Castle.
+
+| What | What says so in the save | Seen on the real game |
+|---|---|---|
+| Hearts, rupees | their counts | yes, and rupees going up at a chest |
+| Pieces of Heart toward the next container | what the hearts' maximum has over whole containers | yes |
+| Items, bottles and bomb bags with what is in them | the slot each is kept in | yes, but for the story's letters and keepsakes and bomblings |
+| Arrows, slingshot seeds, bombs, lantern oil | their counts | yes; the oil as a share, against its bar |
+| Swords, shields, clothes, Giant Bomb Bag | the "got it" bit of each | yes, all but the wooden sword and shield and the Giant Bomb Bag |
+| Shadow Crystal | a story flag | no: the game has no picture of it to compare |
+| Wallet, quiver | the wallet's size, the most arrows | yes, the smallest and the largest |
+| Fused Shadows, Mirror Shards | a bit for each piece | that there are some; not how many |
+| Golden bugs (24), and those given to Agitha | the bug's "got it" bit; a story flag each | yes, all 24 with each one given, and none |
+| Hidden skills (7) | a story flag each | yes, all 7 and none |
+| Letters (15) | the letter's own bit | yes, 14, each by its sender |
+| Fish (6 kinds, how many of each) | a count each | yes, one kind, twice |
+| Poe souls (60) | their count; which ones, by the switch each raises in its place | the count: 60, 12 and 0; not a row ticking |
+| Pieces of Heart (45) | a bit each, among the story's flags | the list, 17 of 45; not a row ticking |
+| A dungeon's small keys, map, compass and big key | the running stage's own copy | a small key and the big key; not a map or a compass |
+
+Pieces of Heart, Poe souls, Golden Bugs and Hidden Skills are lists: each row says its place, where to look, what it
+takes and, for a Poe the disc marks so, that it waits for night. A place's rows are held back until the story first goes there.
+In a shuffled game, or one that can't be told, they tick what is found and name no place. None of the four is known
+to be lost for good: neither guide we checked against names one, and what has to wait says for what. The Hidden Skills
+come in one order, whichever golden wolf is met first, so no row ties a skill to a stone.
+
+Checked on 2026-12-29 against 87 shared practice saves, read as files: the pieces ticked fit the hearts' maximum in every
+one, and the Poes ticked are the save's own count in 85. The other two hold one soul more than the Poes beaten. Fused Shadows and Mirror Shards aren't named until the first is
+held. A manual isn't here yet.
+
+### Missions
+
+The main story in our own words, from the first day to the last fights. A chapter
+is held back until the one before it is over, and a boss's name until Link is in its room. A step ticks by its own
+moment in the save (a story flag, an item once got, a room walked into, a chest, a big key, a boss's fall) or by a
+later one that can't come before it, so a missed moment doesn't hold Next back. In a shuffled game, or one that
+can't be told, the app holds the steps and their marks back.
+
+Most steps end at a spot on the Map, found on the player's disc: the person to talk to, the chest, the way out
+or the boss's door. It is marked while the step is Next.
+
+Checked on 2026-12-29 against 87 shared practice saves from the whole game (read as files, not in the game):
+Next is the first open step in every one. They come from a speedrun's route, so 15 steps are in none of them by their own moment,
+only closed by a later one: the wooden sword, the sword lesson, lending the sword, the gate key, Gor Ebizo's key
+shard, following Ilia, Lakebed's big key, the pumpkin, the cheese, and the six letters of the Sky Book.
+No save sits between the two phantom fights in the Palace of Twilight, so which mark is which win is the
+decompilation's word: the saves have neither or both.
+
+Seen on the real game (Dusklight 2.0.4, Linux) on 2026-12-29, from four shared saves: the chapters, their ticks and needs,
+and Next marked on the Map of Bulblin Camp.
+
+### Side Quests
+
+Jovani's souls and Agitha's bugs, the six golden wolves (howl at the stone, then meet the wolf), and the seven people who
+pay with a Piece of Heart. What is left comes first; a finished one stands last and says what it gave. They are held back
+as the lists are, and aren't there at all in a game not known to be the original. Seen on the real game
+(Dusklight 2.0.4, Linux) on 2026-12-29 from one shared save, with the lists, a Poe's pin and Next's key in Bulblin Camp.
+**Nothing was found, given or beaten in that run,** so no row or quest was seen to tick, and no wolf's or bug's pin.
+
+## Limitations
+
+- **Not shown:** what a chest holds. A randomizer moves the items, and the app can't yet hold that back only then.
+- **Not shown:** in Missions, which of the last fights is over: the game saves nothing of them.
+- **Not shown:** in Side Quests, the STAR tent, Iza's boat rides, the Rollgoal boards and the shop fund for the Magic Armor.
+- **Not shown:** on the Map, whether a Poe is out now: most wait for night. Nor enemies, people who aren't Next or don't give a heart, and the holes in the ground that lead to a grotto.
+- **Not shown:** on Items, the bait or lure on the fishing rod, how many larvae a bottle holds, a fish's record size, key
+  shards and the light spirits' vessels.
+- **Not shown:** doors that are locked, and a way out that isn't open yet, as such: both look like any other.
+- **Not shown:** how many rupees the wallet holds: a setting of the port changes it, and that isn't read.
+- **Not shown:** a 5F in Hyrule Castle. What the game's own map keeps there is the throne room, which the app has as
+  a place of its own, through the way out marked on 4F.
+- **Can be wrong:** Castle Town shows the streets the game's own map shows. The last steps out of a street, the
+  steps down by Telma's Bar and a ledge in the East part aren't on it, so Link stands off the ground there.
+- **Can be wrong:** the boss's room of Snowpeak Ruins shows only its doorway: the arena's ice isn't in the ground file.
+- **Can be wrong:** Missions, for whoever skips a part of the story by a trick: Next goes back to the first part left open.
+- **Can be wrong:** Poe Souls, for whoever gets two souls of one Poe by a trick: the count is one over the rows ticked.
+- **Can be wrong:** Link below a room's lowest floor in a dungeon (at the bottom of a pit) may show on its highest.
+- **Not supported:** the GameCube and Wii games in an emulator, discs other than the US GameCube one for
+  the maps, and any Dusklight release not listed above.
+
+## Verification
+
+- The numbers of `builds.ts` are held to the tools' own output by a test, for all three builds.
+- 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
+  stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
+  Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.
+- Not seen: the Windows build running, Link as a wolf, a door between two rooms, a randomizer's game, 2.0.3 with this pack, and most places in play.
