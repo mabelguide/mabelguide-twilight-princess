@@ -16,7 +16,7 @@ and layouts only: no positions, maps, pictures or text of the game's.
   mode but the port's own, or no way to tell, never passes for the original.
 - **TP-06** A dungeon has a map for each of the game's own floors, and Link is on the one he stands
   on; rooms the game loads apart on the same ground have one each.
-- **TP-07** Doors are marked, and each way out is named by the place it leads to; a tap opens that
+- **TP-07** Doors are marked, each once though both its rooms list it, and each way out is named by the place it leads to; a tap opens that
   place's map.
 - **TP-08** Ground that runs on where nobody can stand (under Castle Town's houses, over Ordon's hills,
   round Lakebed Temple's basement) isn't drawn: those rooms are cut to the game's own map of them.
@@ -37,13 +37,14 @@ and layouts only: no positions, maps, pictures or text of the game's.
   the story goes on without (Ilia and the charm) is ticked by its own moment only, and never ends a chapter.
 - **TP-16** A boss's fall and what it leaves are two steps; what the game takes back (the food for the soup)
   doesn't undo one.
-- **TP-17** A chapter is held back until the one before it is over, and a boss's name until Link is in its room.
+- **TP-17** A chapter is held back until the one before it is over, also where a step of it is ticked early, and a boss's name until Link is in its room.
   On the title and while a stage loads, nothing is named that a new game keeps back.
 - **TP-18** What a step's words ask for is in its needs, and no step tells a side: the Wii game and a mirrored
   mode swap them.
 - **TP-19** Every step ends at a spot on its place's Map, found on the player's disc and marked while the step is
   Next, in the step's own words; or a written reason says why no one spot is right.
-  A mark made for the step says how when it is tapped, and a boss's is drawn as the app draws bosses.
+  A mark made for the step says how when it is tapped, and a boss's is drawn as the app draws bosses. A chest or a
+  boss's door a step sends to is one mark: the step's own while it is Next, the plain one any other time.
 - **TP-20** Pieces of Heart (45), Poe souls (60), Golden Bugs (24) and Hidden Skills (7) are lists of rows, each ticked
   by the game's own bit or switch for that one. Each says its place, where to look, and what it takes.
 - **TP-21** What a row's words ask for is in its needs, by the names Items uses, and so is what the way to it takes. A

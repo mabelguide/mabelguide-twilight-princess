@@ -20,6 +20,7 @@ import {
     type Extent,
 } from './drawing.js';
 import { shadeGround } from './heights.js';
+import { oneMarkADoor } from './pins.js';
 import { isGround, isWaterTop, MATERIAL_LAVA, type CollisionTri } from './kcl.js';
 import { cutterTo, type FlatTriangle } from './own-map.js';
 import { cellLoops, gridSize, trianglesToCells, type Loop, type Triangle } from './raster.js';
@@ -177,7 +178,7 @@ function drawLayer(place: Place, l: LayerInput): DrawnLayer | undefined {
             headingSign: HEADING_SIGN,
             landmarks: [
                 ...calibration(frame.affine, medianY(drawn)),
-                ...[...pins.values()]
+                ...oneMarkADoor([...pins.values()])
                     .filter(p => isFramed(frame.affine, p))
                     .map(p => ({ ...p, area: place.id })),
             ],

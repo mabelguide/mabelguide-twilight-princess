@@ -1,9 +1,10 @@
-import { isValidAssetOutput, type LocationMeta } from '@gameslate/sdk';
+import { isValidAssetOutput, type LocationMeta, type MapLandmark } from '@gameslate/sdk';
 import { describe, expect, it } from 'vitest';
 import { inputFile } from '../../gamecube/fixtures/fake-disc.js';
 import { exits, fakeDisc, fieldMaps, floor, ownMapFile, placed, stag, stageFiles } from '../fixtures/fake-stage.js';
 import { chestOpened } from '../save-flags.js';
 import { twilightPrincessExtractor } from './assets.js';
+import { oneMarkADoor } from './pins.js';
 
 /* A made-up disc: a dungeon of two floors, a field, and Castle Town's rooms on the same ground. */
 const DOOR_BETWEEN = (0 << 13) | (1 << 19) | (5 << 25);
@@ -111,8 +112,20 @@ describe("the maps from the player's disc", () => {
 
     it('TP-07: doors and ways out are marked, a way out by where it goes, and a test stage or a fall is none', () => {
         const [, ground] = mapOf('forest-temple');
-        expect(ground!.pins).toEqual(['Chest', 'Door', "To Forest Temple, boss's room", 'To Hyrule Field']);
+        /* the boss's door is there twice, and one of them drawn: the step's own while it is Next */
+        expect(ground!.pins).toEqual(['Boss’s door', 'Chest', 'Door', "To Forest Temple, boss's room", 'To Hyrule Field']);
         expect(ground!.landmarks.find(p => p.label === 'To Hyrule Field')?.opensPlace).toBe('hyrule-field');
+    });
+
+    it('TP-07: a door both its rooms list a step apart has one mark; doors further apart keep theirs', () => {
+        const door = (id: string, x: number, more: Partial<MapLandmark> = {}): MapLandmark => ({
+            id, label: 'Door', world: [x, 0, 0], kind: 'poi', category: 'doors', ...more,
+        });
+        const [here, there, far] = [door('a', 0), door('b', 110), door('c', 400)];
+        const boss = door('d', 20, { label: 'Boss door' });
+        const next = door('e', 20, { label: 'Boss’s door', goal: { locationId: 'x', pinId: 'e' } });
+        const chest = door('f', 0, { category: 'chests' });
+        expect(oneMarkADoor([here, there, far, boss, next, chest]).map(p => p.id)).toEqual(['a', 'c', 'd', 'e', 'f']);
     });
 
     it('TP-07: ground marked with an exit is a way out, and a long drop is one pin at its middle', () => {

@@ -108,18 +108,18 @@ export const LANAYRU_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'clawshot',
                 title: 'Beat the toad for the Clawshot',
-                text: 'Hang on the levers to turn the stair in the round middle room, and let the water down from the top of one tower to turn the great cogs. Past them, swim down through the flooded tunnel and look up. When the toad lands after a leap, hit its tongue; the chest it leaves holds the Clawshot.',
+                text: 'Hang on the levers to turn the stair in the round middle room, and let the water down from the top of one tower to turn the great cogs. Past them, swim down through the flooded tunnel and look up. When the toad lands after a leap, hit its tongue. The toad’s chest holds the prize.',
                 done: [got(ITEM.clawshot)],
                 needs: ['zora-armor', 'iron-boots', 'bow'],
-                goal: { in: "Lakebed Temple, miniboss's room", label: 'Chest', at: { chest: [DUNGEON.lakebed, 0] } },
+                goal: { in: "Lakebed Temple, miniboss's room", label: 'The toad’s chest', at: { chest: [DUNGEON.lakebed, 0] } },
             },
             {
                 id: 'lakebed-big-key',
                 title: 'Get the Big Key',
-                text: 'Clawshot up the other tower and let its water go too. The chest is under a floor that a ceiling switch opens. The way there is under water.',
+                text: 'Clawshot up the other tower and let its water go too. The Big Key chest is under a floor that a ceiling switch opens. The way there is under water.',
                 done: [bigKeyGot(DUNGEON.lakebed)],
                 needs: ['clawshot', 'zora-armor', 'iron-boots'],
-                goal: { in: TEMPLE, label: 'Chest', at: { chest: [DUNGEON.lakebed, 12] } },
+                goal: { in: TEMPLE, label: 'Big Key chest', at: { chest: [DUNGEON.lakebed, 12] } },
             },
             {
                 id: 'lakebed-door',

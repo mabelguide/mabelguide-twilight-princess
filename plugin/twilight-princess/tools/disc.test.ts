@@ -61,6 +61,14 @@ describe.runIf(ISO)('every map of the disc', () => {
                         expect(l.yRange![0] >= m.yRange![1] || m.yRange![0] >= l.yRange![1], a.id).toBe(true);
                 const pins = layers.flatMap(l => l.landmarks).filter(p => p.kind !== 'calibration');
                 for (const l of layers) expect(new Set(l.landmarks.map(p => p.id)).size, l.id).toBe(l.landmarks.length);
+                /* TP-07: a door has one mark on a map, though both its rooms list it */
+                for (const l of layers) {
+                    const doors = l.landmarks.filter(p => p.category === 'doors' && !p.goal);
+                    const twins = doors.filter((d, i) =>
+                        doors.slice(i + 1).some(o => o.label === d.label && Math.hypot(...d.world.map((v, k) => v - o.world[k]!)) <= 150),
+                    );
+                    expect(twins.map(d => d.id), l.id).toEqual([]);
+                }
                 /* a door between two rooms mapped apart is on both, the same door */
                 for (const p of pins) expect(pins.find(q => q.id === p.id)).toEqual(p);
                 for (const p of pins) all.add(`${a.id.slice('map.'.length)} ${p.id}`);

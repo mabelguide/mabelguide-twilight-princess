@@ -22,12 +22,8 @@ export const STORY: readonly StoryChapter[] = [
 
 type Step = Walkthrough['chapters'][number]['steps'][number];
 
-/** The Map's pin for the spot a step ends at: a chest is its own pin, anything else one of the step's. */
-export const goalPinId = (step: StoryStep): string | undefined => {
-    if (!step.goal) return undefined;
-    const { at } = step.goal;
-    return 'chest' in at ? `chest_${at.chest[0]}_${at.chest[1]}` : `goal_${step.id}`;
-};
+/** The Map's pin for the spot a step ends at. */
+export const goalPinId = (step: StoryStep): string | undefined => (step.goal ? `goal_${step.id}` : undefined);
 
 const anyOf = (conditions: readonly Condition[]): Condition => {
     const [only, ...more] = conditions;
@@ -67,6 +63,25 @@ function stepOf(chapter: StoryChapter, step: StoryStep, i: number): Step {
     };
 }
 
+/** While a step is Next, as the app picks it: every chapter before its own is over, and so is every step
+ * before it, and it is not. */
+export function isNext(id: string): Condition {
+    const n = STORY.findIndex(c => c.steps.some(s => s.id === id));
+    const chapter = STORY[n];
+    guard(chapter, `no step is called "${id}"`);
+    const at = chapter.steps.findIndex(s => s.id === id);
+    const before = chapter.steps.slice(0, at).flatMap((_, i) => doneOf(chapter, i) ?? []);
+    const own = doneOf(chapter, at);
+    guard(own, `${id}: the save never says it is done`);
+    return {
+        all: [
+            ...STORY.slice(0, n).map(c => anyOf(endOf(c))),
+            ...before,
+            { not: { any: [own, ...endOf(chapter)] } },
+        ],
+    };
+}
+
 /** What says a chapter is reached: the one before it is over, or a step of it is done. */
 export function chapterReached(id: string): Condition {
     const n = STORY.findIndex(c => c.id === id);
@@ -78,12 +93,14 @@ export function chapterReached(id: string): Condition {
 export const walkthrough: Walkthrough = {
     chapters: STORY.map((chapter, n) => {
         const steps = chapter.steps.map((s, i) => stepOf(chapter, s, i));
+        const before = STORY[n - 1];
         return {
             id: chapter.id,
             title: chapter.title,
             locationId: placeNamed(chapter.place).id,
-            /* a chapter's title and steps tell what is coming: held back until the one before is over */
-            ...(n > 0 ? { revealWhen: chapterReached(chapter.id) } : {}),
+            /* a chapter's title and steps tell what is coming: held back until the one before is over, also
+             * where a step of it is ticked early */
+            ...(before ? { revealWhen: anyOf(endOf(before)) } : {}),
             steps,
         };
     }),

@@ -113,7 +113,8 @@ export const BOTTLE_CONTENTS: readonly Contents[] = [
     contents('milk', 'Milk', 'Milk', 0x64),
     contents('half-milk', 'Milk (half)', 'Mk½', 0x65),
     contents('lantern-oil', 'Lantern Oil', 'Oil', 0x66, 0x68, 0x9d),
-    contents('water', 'Water', 'Wtr', 0x67),
+    /* not "Water": the app holds back any text that names a thing not found yet */
+    contents('water', 'Bottled Water', 'Wtr', 0x67),
     contents('hot-springwater', 'Hot Springwater', 'Hot', 0x6b, 0x6d),
     contents('nasty-soup', 'Nasty Soup', 'Soup', 0x6a),
     contents('simple-soup', 'Simple Soup', 'Soup', 0x7d),

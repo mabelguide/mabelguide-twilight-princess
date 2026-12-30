@@ -2,7 +2,8 @@ import type { MapLandmark } from '@gameslate/sdk';
 import { describe, expect, it } from 'vitest';
 import { placeNamed } from '../story/step.js';
 import type { ActorList, PlacedActor } from './chunks.js';
-import { STORY } from '../story/walkthrough.js';
+import { VANILLA } from '../side/row.js';
+import { isNext, STORY } from '../story/walkthrough.js';
 import { withGoals, type GoalRoom } from './goal-pins.js';
 
 const actor = (name: string, x: number, layer = '', list: ActorList = 'ACTR'): PlacedActor => ({
@@ -38,14 +39,22 @@ describe('TP-19: where a step ends, on the map', () => {
         expect(goalsOf('Hyrule Field', [room(13, [actor('E_rdy', 1, 'e')])])[0]?.map(p => p.category)).toEqual(['story-fights']);
     });
 
-    it('is the chest itself, and the way out itself, each still drawn as before', () => {
-        const [chest] = goalsOf('Temple of Time', [room(5, [], [pin('chest_21_8', { label: 'Chest' }), pin('chest_21_9')])]);
-        expect(chest).toEqual([
-            pin('chest_21_8', {
-                label: 'Chest',
-                goal: { locationId: 'temple-of-time', pinId: 'chest_21_8', always: true },
+    it("is a chest in the step's own words while it is Next, and the plain chest, which says nothing, any other time", () => {
+        const collectedBy = { bit: { set: 'chests', index: 1, mask: 1 } };
+        const chests = [pin('chest_21_8', { label: 'Chest', collectedBy }), pin('chest_21_9')];
+        const [found] = withGoals(placeNamed('Temple of Time'), [room(5, [], chests)]);
+        const text = STORY.flatMap(c => c.steps).find(s => s.id === 'time-big-key')?.text;
+        expect(found?.pins).toEqual([
+            pin('chest_21_8', { label: 'Chest', collectedBy, hiddenWhen: { all: [VANILLA, isNext('time-big-key')] } }),
+            pin('goal_time-big-key', {
+                label: 'Big Key chest', collectedBy, context: text,
+                goal: { locationId: 'temple-of-time', pinId: 'goal_time-big-key' },
             }),
+            pin('chest_21_9'),
         ]);
+    });
+
+    it('is the way out itself, still drawn as before', () => {
         const way = pin('exit_3_0', { label: 'To Sacred Grove', kind: 'exit', opensPlace: 'sacred-grove' });
         const [out] = goalsOf('Lost Woods', [room(3, [], [way])]);
         expect(out).toEqual([
@@ -57,7 +66,9 @@ describe('TP-19: where a step ends, on the map', () => {
         const door = pin('door_12', { label: 'Boss door' });
         const other = pin('door_13', { world: [60, 5, 7] });
         const rooms = goalsOf('Goron Mines', [room(12, [actor('L2Bdoor', 1, '', 'DOOR')], [door, other]), room(3, [], [door])]);
-        expect(rooms.map(pins => pins.map(p => p.id))).toEqual([['goal_mines-door'], ['goal_mines-door']]);
+        expect(rooms.map(pins => pins.map(p => [p.id, p.label]))).toEqual([
+            [['goal_mines-door', 'Boss’s door']], [['goal_mines-door', 'Boss’s door']],
+        ]);
     });
 
     it('is left out on a disc without it, and stops the build when the disc has it in two places', () => {

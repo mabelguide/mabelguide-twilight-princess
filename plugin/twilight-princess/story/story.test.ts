@@ -5,6 +5,7 @@ import {
     guardNotNull,
     knownGoalPins,
     namesMatcher,
+    unseenNames,
     type Condition,
     type GameState,
 } from '@gameslate/sdk';
@@ -14,7 +15,7 @@ import { TITLE_SCENE } from '../places.js';
 import { STAGE_BITS } from '../save-block.js';
 import { MOMENTS } from './play.fixtures.js';
 import { afterWrites, played, read, write, writesOf } from './played.fixtures.js';
-import { goalPinId, STORY, walkthrough } from './walkthrough.js';
+import { goalPinId, isNext, STORY, walkthrough } from './walkthrough.js';
 
 const { catalogue } = twilightPrincessPack;
 /* a context keeps what it worked out, so each state has its own */
@@ -199,6 +200,19 @@ describe('TP-17: what is held back', () => {
         });
     });
 
+    it('a chapter with a step ticked early, still until the one before is over', () => {
+        for (const [i, chapter] of STORY.entries()) {
+            const [first] = chapter.steps;
+            if (i === 0 || !first) continue;
+            const before = tracked.slice(0, tracked.indexOf(first.id) - 1);
+            for (const early of chapter.steps.filter(s => s.done)) {
+                const state = afterWrites([...before, early.id].flatMap(writesOf));
+                if (isMet(walkthrough.chapters[i - 1]?.steps.at(-1)?.done, state)) continue;
+                expect(shown(state).chapters, early.id).not.toContain(chapter.id);
+            }
+        }
+    });
+
     it("a boss's name, until Link is in its room", () => {
         const names: Readonly<Record<string, string>> = {
             diababa: 'Diababa', fyrus: 'Fyrus', morpheel: 'Morpheel', stallord: 'Stallord', blizzeta: 'Blizzeta',
@@ -317,6 +331,37 @@ describe('TP-19: where a step ends', () => {
         const ids = written.flatMap(s => goalPinId(s) ?? []);
         expect(new Set(ids).size).toBe(ids.length);
         expect(knownGoalPins(walkthrough).flatMap(k => k.pinIds)).toHaveLength(ids.length);
+    });
+
+    it('is known to be Next just when the app says so, so a plain chest makes way for its mark and no other time', () => {
+        const pinned = written.filter(s => s.goal && ('chest' in s.goal.at || 'bossDoor' in s.goal.at));
+        expect(pinned.length).toBeGreaterThan(20);
+        const states = [
+            ...tracked.map((_, i) => played(tracked.slice(0, i))),
+            played(tracked),
+            ...tracked.map(id => played(tracked.filter(t => t !== id))),
+            ...tracked.map(id => afterWrites(writesOf(id))),
+        ];
+        for (const state of states) {
+            const next = nextOf(state);
+            expect(pinned.filter(s => isMet(isNext(s.id), state)).map(s => s.id)).toEqual(
+                pinned.filter(s => s.id === next).map(s => s.id),
+            );
+        }
+        /* nothing keeps such a step back once it is Next, or neither mark would be drawn */
+        expect(pinned.filter(s => s.revealWhen)).toEqual([]);
+    });
+
+    it('at a chest or a boss’s door names nothing the page holds back by then, so the mark has its name and its card says how', () => {
+        const pinned = written.filter(s => s.goal && ('chest' in s.goal.at || 'bossDoor' in s.goal.at));
+        const held = pinned.flatMap(s => {
+            const state = played(tracked.slice(0, tracked.indexOf(s.id)));
+            const says = namesMatcher(unseenNames({
+                catalogue, state, ctx: contextOf(state), level: 'left', isRevealed: () => false, unvisitedAreas: [],
+            }));
+            return [says(s.goal?.label ?? '') ? `${s.id} label` : '', says(s.text) ? `${s.id} text` : ''].filter(Boolean);
+        });
+        expect(held).toEqual([]);
     });
 
     it("is marked in the step's own words", () => {

@@ -132,6 +132,16 @@ export function distinct(pins: readonly (MapLandmark | undefined)[]): MapLandmar
     return kept;
 }
 
+/** The doors of a map, each once: rooms that meet at a door may each list it, a step apart. */
+export function oneMarkADoor(pins: readonly MapLandmark[]): MapLandmark[] {
+    const kept: MapLandmark[] = [];
+    for (const p of pins) {
+        const isDoor = p.category === PIN_CATEGORIES.doors && !p.goal;
+        if (!isDoor || !kept.some(k => k.label === p.label && k.category === p.category && !k.goal && apart(k, p) <= SAME_SPOT)) kept.push(p);
+    }
+    return kept;
+}
+
 /** Of the boxes along one drop's edge, the one nearest their middle. */
 function withoutDrops(actors: readonly PlacedActor[]): PlacedActor[] {
     const boxes = (a: PlacedActor) =>

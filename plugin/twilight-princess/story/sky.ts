@@ -157,18 +157,18 @@ export const SKY_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'double-clawshots',
                 title: 'Win a second Clawshot',
-                text: 'Spin in the cogs to stretch the bridges, stand in the Iron Boots when the wind blows, run over tiles that fall, and glide with the bird-like folk over the gaps. At the bottom of one tower a winged lizard guards the chest: pull it down by the shield with your Clawshot and strike.',
+                text: 'Spin in the cogs to stretch the bridges, stand in the Iron Boots when the wind blows, run over tiles that fall, and glide with the bird-like folk over the gaps. At the bottom of one tower a winged lizard waits: pull it down by the shield with your Clawshot and strike, then open the lizard’s chest.',
                 done: [got(ITEM.doubleClawshots)],
                 needs: ['spinner', 'iron-boots'],
-                goal: { in: "City in the Sky, miniboss's room", label: 'Chest', at: { chest: [DUNGEON.city, 0] } },
+                goal: { in: "City in the Sky, miniboss's room", label: 'The lizard’s chest', at: { chest: [DUNGEON.city, 0] } },
             },
             {
                 id: 'city-big-key',
                 title: 'Get the Big Key under the great fan',
-                text: 'With two Clawshots, hang from one hold and reach for the next. Work across the broken bridge to the other tower and up through the gardens, riding the flying plants; ropes there want a wolf’s feet. Pull the ceiling ring down with the Iron Boots to stop the fan, and drop to the chest.',
+                text: 'With two Clawshots, hang from one hold and reach for the next. Work across the broken bridge to the other tower and up through the gardens, riding the flying plants; ropes there want a wolf’s feet. Pull the ceiling ring down with the Iron Boots to stop the fan, and drop to the Big Key chest.',
                 done: [bigKeyGot(DUNGEON.city)],
                 needs: ['double-clawshots', 'iron-boots'],
-                goal: { in: CITY, label: 'Chest', at: { chest: [DUNGEON.city, 13] } },
+                goal: { in: CITY, label: 'Big Key chest', at: { chest: [DUNGEON.city, 13] } },
             },
             {
                 id: 'city-door',
@@ -234,10 +234,10 @@ export const SKY_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'palace-big-key',
                 title: 'Get the Big Key in the middle tower',
-                text: 'Clear the fog at the great door with a spin attack. Spinning beside dark orbs lights them, and lit ones make platforms. Beat everything in the second room before you climb with the Clawshots to the chest.',
+                text: 'Clear the fog at the great door with a spin attack. Spinning beside dark orbs lights them, and lit ones make platforms. Beat everything in the second room before you climb with the Clawshots to the Big Key chest.',
                 done: [bigKeyGot(DUNGEON.palace)],
                 needs: ['light-sword', 'double-clawshots'],
-                goal: { in: PALACE, label: 'Chest', at: { chest: [DUNGEON.palace, 23] } },
+                goal: { in: PALACE, label: 'Big Key chest', at: { chest: [DUNGEON.palace, 23] } },
             },
             {
                 id: 'palace-door',
@@ -281,10 +281,10 @@ export const SKY_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'castle-big-key',
                 title: 'Climb to the Big Key',
-                text: 'Swing over the hall from lamp to lamp with the Double Clawshots. Shoot the paintings down in the rooms above: one hides a switch, another the order for the torches. Out on the balcony old friends lend a hand; a small key is at one end and the chest with the Big Key at the other.',
+                text: 'Swing over the hall from lamp to lamp with the Double Clawshots. Shoot the paintings down in the rooms above: one hides a switch, another the order for the torches. Out on the balcony old friends lend a hand; a small key is at one end and the Big Key chest at the other.',
                 done: [bigKeyGot(DUNGEON.castle)],
                 needs: ['double-clawshots', 'bow', 'lantern'],
-                goal: { in: CASTLE, label: 'Chest', at: { chest: [DUNGEON.castle, 0] } },
+                goal: { in: CASTLE, label: 'Big Key chest', at: { chest: [DUNGEON.castle, 0] } },
             },
             {
                 id: 'castle-door',

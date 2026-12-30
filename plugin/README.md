@@ -126,7 +126,9 @@ as the lists are, and aren't there at all in a game not known to be the original
 
 ## Limitations
 
-- **Not shown:** what a chest holds. A randomizer moves the items, and the app can't yet hold that back only then.
+- **Not shown:** pictures of the Shadow Crystal, the Fused Shadows and the Mirror Shards. The game draws them as models and
+  the disc has no flat picture of them, so each is a tile with its name.
+- **Not shown:** what a chest holds, but for the one Next sends to. A randomizer moves the items, and the app can't yet hold that back only then.
 - **Not shown:** in Missions, which of the last fights is over: the game saves nothing of them.
 - **Not shown:** in Side Quests, the STAR tent, Iza's boat rides, the Rollgoal boards and the shop fund for the Magic Armor.
 - **Not shown:** on the Map, whether a Poe is out now: most wait for night. Nor enemies, people who aren't Next or don't give a heart, and the holes in the ground that lead to a grotto.

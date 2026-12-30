@@ -33,10 +33,10 @@ export const ELDIN_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'forest-big-key',
                 title: 'Open the gate of four vanes',
-                text: 'In the room off the middle one, the marks on the floor join four vanes in a zigzag. Aim the boomerang at each in that order and let go: the gate opens on the chest with the Big Key.',
+                text: 'In the room off the middle one, the marks on the floor join four vanes in a zigzag. Aim the boomerang at each in that order and let go: the gate opens on the Big Key chest.',
                 done: [bigKeyGot(DUNGEON.forest)],
                 needs: ['gale-boomerang'],
-                goal: { in: TEMPLE, label: 'Chest', at: { chest: [DUNGEON.forest, 38] } },
+                goal: { in: TEMPLE, label: 'Big Key chest', at: { chest: [DUNGEON.forest, 38] } },
             },
             {
                 id: 'eight-monkeys',
@@ -175,10 +175,10 @@ export const ELDIN_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'heros-bow',
                 title: 'Beat the armoured Goron for the bow',
-                text: 'Three throws over the edge win the way to the bow’s Chest. Hit his belly to make him roll at you, then catch him with the Iron Boots on.',
+                text: 'Three throws over the edge win the way to the bow’s chest. Hit his belly to make him roll at you, then catch him with the Iron Boots on.',
                 done: [got(ITEM.bow)],
                 needs: ['iron-boots'],
-                goal: { in: MINES, label: 'Chest', at: { chest: [DUNGEON.mines, 6] } },
+                goal: { in: MINES, label: 'The bow’s chest', at: { chest: [DUNGEON.mines, 6] } },
             },
             {
                 id: 'gor-liggs',

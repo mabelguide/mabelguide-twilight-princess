@@ -1,14 +1,16 @@
 import { guard, type Condition, type MapLandmark } from '@gameslate/sdk';
 import { PIN_CATEGORIES } from '../pin-categories.js';
 import type { Place } from '../places.js';
-import { goalPinId, STORY } from '../story/walkthrough.js';
+import { VANILLA } from '../side/row.js';
+import { goalPinId, isNext, STORY } from '../story/walkthrough.js';
 import { placeNamed, type Goal, type Placed, type Spot } from '../story/step.js';
 import type { PlacedActor } from './chunks.js';
 
 /*
- * The spots the story's steps end at, found on the player's disc by what stands there. A chest, a way
- * out or a boss's door is already on the map: its pin is the goal, drawn as ever and marked while
- * Next is its step. Anything else gets a pin of its own that shows only then.
+ * The spots the story's steps end at, found on the player's disc by what stands there. Each gets a pin
+ * in the step's own words that shows only while Next is its step. A chest or a boss's door is already on
+ * the map, and that pin makes way for the step's then. A way out keeps its own pin, marked, for it says
+ * where it leads.
  *
  * A changed disc can lack one (a mod moves people about): its map is built without that mark, for the
  * map is worth more than the mark, and Missions still says where to go. disc.test.ts holds every one
@@ -42,6 +44,7 @@ export interface GoalRoom {
 
 interface PlaceGoal {
     readonly id: string;
+    readonly step: string;
     readonly goal: Goal;
     /** what the step says, for the card of a pin of its own */
     readonly text: string;
@@ -51,7 +54,7 @@ interface PlaceGoal {
 const goalsIn = (place: Place): PlaceGoal[] =>
     STORY.flatMap(c => c.steps).flatMap(step => {
         const id = goalPinId(step);
-        return id !== undefined && step.goal?.in === place.name ? [{ id, goal: step.goal, text: step.text, ...(step.revealWhen ? { revealWhen: step.revealWhen } : {}) }]
+        return id !== undefined && step.goal?.in === place.name ? [{ id, step: step.id, goal: step.goal, text: step.text, ...(step.revealWhen ? { revealWhen: step.revealWhen } : {}) }]
             : [];
     });
 
@@ -75,14 +78,13 @@ export function findPlaced(
 
 /** The pin the map already has for a goal that is a chest, a way out or a boss's door. */
 function findOwnPin(
-    id: string,
     at: Exclude<Spot, Placed>,
     rooms: readonly GoalRoom[],
 ): MapLandmark | undefined {
     const pins = rooms.flatMap(r => r.pins);
     const door = 'bossDoor' in at && rooms.flatMap(r => r.actors).find(a => BOSS_DOOR.test(a.name));
     return pins.find(p => {
-        if ('chest' in at) return p.id === id;
+        if ('chest' in at) return p.id === `chest_${at.chest[0]}_${at.chest[1]}`;
         if ('wayTo' in at) return p.opensPlace === placeNamed(at.wayTo).id;
         return door && p.world[0] === tenth(door.x) && p.world[2] === tenth(door.z);
     });
@@ -91,32 +93,37 @@ function findOwnPin(
 /** The place's rooms with the story's goals among their pins. */
 export function withGoals<R extends GoalRoom>(place: Place, rooms: readonly R[]): R[] {
     let out = [...rooms];
-    for (const { id, goal, text, revealWhen } of goalsIn(place)) {
+    for (const { id, step, goal, text, revealWhen } of goalsIn(place)) {
         const ref = { locationId: place.id, pinId: id };
         const { at } = goal;
+        const says = {
+            id,
+            label: goal.label,
+            context: text,
+            ...(revealWhen ? { contextRevealWhen: revealWhen } : {}),
+            goal: ref,
+        };
         if ('thing' in at) {
             const room = out.find(r => r.room === at.room);
             const placed = room && findPlaced(id, at, room);
             if (!placed) continue;
             const { x, y, z } = placed;
             const pin: MapLandmark = {
-                id,
-                label: goal.label,
+                ...says,
                 world: [tenth(x), tenth(y), tenth(z)],
                 kind: 'poi',
                 ...goalCategory(at.thing, place.name),
-                context: text,
-                ...(revealWhen ? { contextRevealWhen: revealWhen } : {}),
-                goal: ref,
             };
             out = out.map(r => (r === room ? { ...r, pins: [...r.pins, pin] } : r));
         } else {
-            const own = findOwnPin(id, at, out);
+            const own = findOwnPin(at, out);
             if (!own) continue;
-            /* it keeps its name: a way out says where it leads */
-            const marked: MapLandmark = { ...own, id, goal: { ...ref, always: true } };
+            const drawn: MapLandmark[] =
+                'wayTo' in at
+                    ? [{ ...own, id, goal: { ...ref, always: true } }]
+                    : [{ ...own, hiddenWhen: { all: [VANILLA, isNext(step)] } }, { ...own, ...says }];
             /* a door between two rooms is in both their lists */
-            out = out.map(r => ({ ...r, pins: r.pins.map(p => (p.id === own.id ? marked : p)) }));
+            out = out.map(r => ({ ...r, pins: r.pins.flatMap(p => (p.id === own.id ? drawn : [p])) }));
         }
     }
     return out;

@@ -58,10 +58,10 @@ export const ORDON_CHAPTERS: readonly StoryChapter[] = [
             {
                 id: 'wooden-sword',
                 title: 'Open the chest left in your house',
-                text: 'The Chest upstairs at home holds a Wooden Sword. First put on a slingshot show for the children, then shoot the spider off your ladder.',
+                text: 'The chest upstairs at home holds a sword to practise with. First put on a slingshot show for the children, then shoot the spider off your ladder.',
                 done: [got(ITEM.woodenSword), event(0x0240)],
                 needs: ['slingshot'],
-                goal: { in: "Link's House", label: 'Chest', at: { chest: [0, 4] } },
+                goal: { in: "Link's House", label: 'The chest upstairs', at: { chest: [0, 4] } },
             },
             {
                 id: 'sword-lesson',
