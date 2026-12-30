@@ -5,16 +5,6 @@ import { FIRST_WOLF, TURNS_AT_WILL } from './controls.js';
 
 const ENTRIES: readonly ReferenceEntry[] = [
     {
-        id: 'works-dusklight',
-        title: 'Dusklight’s buttons',
-        summary: 'On the PC the pad’s buttons are the GameCube’s, by where they sit on your own pad until you change them in the port’s Settings.',
-        notes: [
-            'A is the bottom one of the four and B the right one; X is the left and Y the top. On an Xbox pad X and B change places.',
-            'Z is the right shoulder button, and L and R are the two triggers.',
-            'No key of a keyboard does anything until you give it a job in Settings.',
-        ],
-    },
-    {
         id: 'works-tears',
         title: 'The vessel and its tears',
         summary: 'Where the twilight lies, dark insects hold the light. Each you beat leaves one tear, and a full vessel brings the land back.',
@@ -61,6 +51,16 @@ const ENTRIES: readonly ReferenceEntry[] = [
         id: 'works-saving',
         title: 'Saving',
         summary: 'You can save nearly anywhere from the Collection screen. In a dungeon you start again at its door, with all you had found.',
+    },
+    {
+        id: 'works-dusklight',
+        title: 'Dusklight’s buttons',
+        summary: 'On the PC the pad’s buttons are the GameCube’s, by where they sit on your own pad until you change them in the port’s Settings.',
+        notes: [
+            'A is the bottom one of the four and B the right one; X is the left and Y the top. On an Xbox pad X and B change places.',
+            'Z is the right shoulder button, and L and R are the two triggers.',
+            'No key of a keyboard does anything until you give it a job in Settings.',
+        ],
     },
 ];
 

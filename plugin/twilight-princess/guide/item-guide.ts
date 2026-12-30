@@ -14,12 +14,12 @@ interface Guide {
     readonly rows?: ReferenceEntry['rows'];
     /** held when any of these is; the entry's own id left out */
     readonly held?: readonly string[];
-    /** several of Items' slots, so no one of them is its picture */
-    readonly isGroup?: true;
+    /** the picture of a thing with several slots in Items, none of which is it */
+    readonly icon?: string;
 }
-const entry = ({ id, title, summary, rows, held = [id], isGroup }: Guide): ReferenceEntry => {
+const entry = ({ id, title, summary, rows, held = [id], icon }: Guide): ReferenceEntry => {
     const isHeld: Condition = { any: held.map(has => ({ has })) };
-    return { id: `item-${id}`, title, ...(isGroup ? {} : { item: id }), summary, ...(rows ? { rows } : {}), when: isHeld, done: isHeld };
+    return { id: `item-${id}`, title, ...(icon ? { icon } : { item: id }), summary, ...(rows ? { rows } : {}), when: isHeld, done: isHeld };
 };
 const it = (id: string, title: string, summary: string): Guide => ({ id, title, summary });
 
@@ -50,7 +50,7 @@ const GUIDES: readonly Guide[] = [
     it('horse-call', 'Horse Call', 'Calls your horse to you wherever a horse can go.'),
     {
         id: 'bottles',
-        isGroup: true,
+        icon: 'empty-bottle',
         title: 'Bottles',
         summary: 'Scoop up what you find, or have a shop fill one. An empty bottle can hold any of these.',
         held: BOTTLE_SLOTS.map((_, i) => bottleId(i + 1)),
@@ -69,7 +69,7 @@ const GUIDES: readonly Guide[] = [
     },
     {
         id: 'bombs',
-        isGroup: true,
+        icon: 'bomb-bag',
         title: 'Bombs',
         summary: 'A bag holds one kind at a time. Set it down or throw it; joined to the bow, the arrow carries it.',
         held: BAG_SLOTS.map((_, i) => bagId(i + 1)),

@@ -33,6 +33,7 @@ const screens: ReferenceRow[] = [
     { label: 'Put the small map away', detail: 'Press again without it, and the full map opens.', buttons: ['dpad'], withDirection: 'left' },
     { label: 'Set an item', detail: 'On the button you press, while the ring of items is open.', buttons: ['X', 'Y'], when: ['in a menu'] },
     { label: 'Join two items', detail: 'With one of the pair set and the ring on the other: bombs go on arrows, and a far-seeing eye on the bow. Again takes them apart.', buttons: ['R'], when: ['in a menu'] },
+    { label: 'Go straight to an item', detail: 'With the ring open, point the stick at it instead of turning round to it.', buttons: ['L'], with: ['stick'], when: ['held', 'in a menu'] },
     { label: 'Read about an item', detail: 'The ring says what the thing it is on does.', buttons: ['A'], when: ['in a menu'] },
 ];
 const moves: ReferenceRow[] = [
@@ -83,7 +84,7 @@ export const CONTROLS: ReferenceSection = {
     id: 'controls',
     title: 'Controls',
     badge: '',
-    intro: 'The GameCube’s buttons. On the PC they are where How it works says.',
+    intro: 'The GameCube’s buttons. For a pad on the PC, see Dusklight’s buttons under How it works.',
     entries: [
         { id: 'how-buttons', title: 'Buttons', pad, rows: buttons },
         { id: 'how-moves', title: 'Moves', pad, rows: moves },
