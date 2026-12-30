@@ -15,6 +15,8 @@ with no licence, is never ported (`.claude/rules/data-licensing.md`).
 https://github.com/zeldaret/tp (CC0 1.0 Universal), the decompilation of The Legend of Zelda: Twilight
 Princess. Followed for struct layouts, file formats and what each value means:
 
+- `plugin/twilight-princess/gamecube/builds.ts`, `plugin/twilight-princess/gamecube/source.ts`, `plugin/twilight-princess/sample.ts`: which globals hold the running game on the US disc, where they are and how they are laid out (`symbols.txt`, `d_com_inf_game.h`, `d_stage.h`, `f_op_actor.h`, `c_counter.h`).
+- `tools/probes/tp-probe.cpp`: the names of the fields read, for the compiler to place.
 - `plugin/twilight-princess/save-block.ts`, `plugin/twilight-princess/save-flags.ts`: the save's layout and its chests' bits (`d_save.h`, `d_save.cpp`).
 - `plugin/twilight-princess/items.ts`, `plugin/twilight-princess/inventory.ts`, `plugin/twilight-princess/collection.ts`: the item numbers, their slots, and the bits the menus read (`d_item_data.h`, `d_item.cpp`, `d_save.cpp`, `d_menu_collect.cpp`, `d_menu_insect.cpp`, `d_menu_skill.cpp`, `d_menu_letter.cpp`, `d_menu_fishing.cpp`).
 - `plugin/twilight-princess/story/step.ts`, `plugin/twilight-princess/story/ordon.ts`, `plugin/twilight-princess/story/eldin.ts`, `plugin/twilight-princess/story/lanayru.ts`, `plugin/twilight-princess/story/mirror.ts`, `plugin/twilight-princess/story/sky.ts`: which moment raises each story flag, item bit and room bit (`d_save_event_bit_labels.inc`, `d_msg_flow.cpp`, `d_com_inf_game.cpp`, and the actors that raise them).

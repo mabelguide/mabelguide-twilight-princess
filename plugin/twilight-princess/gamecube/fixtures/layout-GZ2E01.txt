@@ -1,0 +1,47 @@
+program GZ2E01 4997d93b9692620c40e90374a0f1dbf0e4889395
+size dComIfG_inf_c 0x1de10
+size dSv_save_c 0x958
+size dSv_memory_c 0x20
+size dSv_memory2_c 0x8
+size dSv_event_c 0x100
+size fopAc_ac_c 0x568
+off save 0x0
+off stageBits 0x958
+off saveTable 0x978
+off startStage 0x4e00
+off player 0x5dac
+off startStage.name 0x0
+off startStage.layer 0xb
+off actor.name 0x8
+off actor.pos 0x4d0
+off actor.room 0x4e2
+off actor.shapeAngleY 0x4e6
+off save.maxLife 0x0
+off save.life 0x2
+off save.rupee 0x4
+off save.maxOil 0x6
+off save.oil 0x8
+off save.clothes 0x13
+off save.wallet 0x19
+off save.slots 0x9c
+off save.gotItems 0xcc
+off save.arrows 0xec
+off save.bombs 0xed
+off save.seeds 0xf4
+off save.arrowsMax 0xf8
+off save.fusedShadows 0x109
+off save.mirrorShards 0x10a
+off save.poeSouls 0x10c
+off save.letters 0x11c
+off save.fish 0x16c
+off save.stageBits 0x1f0
+off save.visited 0x5f0
+off save.events 0x7f0
+off memBit.tbox 0x0
+off memBit.switches 0x8
+off memBit.keys 0x1c
+off memBit.dungeonItems 0x1d
+const ALINK 0xfd
+global gameInfo 0x804061c0 0x1de10
+global stayRoom 0x80450d64 0x1
+global frames 0x80430cd8 0xc

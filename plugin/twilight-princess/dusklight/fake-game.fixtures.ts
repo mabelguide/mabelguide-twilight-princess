@@ -2,7 +2,8 @@ import { Bytes } from '@gameslate/sdk';
 import type { GameMemory } from '@gameslate/sdk/plugin';
 import { SAVE, SAVE_BYTES, STAGE_BITS, STAGE_BITS_BYTES } from '../save-block.js';
 import { LINK_PROCESS } from '../state.js';
-import { DUSKLIGHT_BUILDS, START_STAGE } from './builds.js';
+import { START_STAGE } from '../sample.js';
+import { DUSKLIGHT_BUILDS } from './builds.js';
 
 /* A running Dusklight, made up: the few places the source reads, laid out by the build's table. */
 

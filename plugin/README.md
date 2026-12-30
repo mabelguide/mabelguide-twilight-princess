@@ -4,7 +4,7 @@
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
-| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (unit) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
 
 **2 stars: 44%**
 
@@ -17,9 +17,15 @@ Map 14 of 32, Items 7 of 9, Missions 6 of 8, Manual 0 of 14, Chat 0 of 3
 The PC port Dusklight is read natively: 2.0.4 and 2.0.3 on Linux, and 2.0.4 on Windows. Each build is
 known by the id in its program, and its addresses come from its own symbol table
 (`plugin/twilight-princess/dusklight/builds.ts`). **The Windows build is built, not seen running:** its table is
-checked against its own debug file only. Any other release is refused, never guessed at. The GameCube
-game in an emulator isn't read yet; the save, the maps and the places here are written to serve it too.
+checked against its own debug file only. Any other release is refused, never guessed at.
 How a new release is taken in: `docs/dusklight-releases.md`.
+
+The US GameCube disc is read in an emulator (Dolphin, or its core in RetroArch), known by its id and its
+whole image's
+sha1 `d7b6e448de115bd2876d51262d300a1348122949`, from `gameslate drive sha1` on the PC, 2026-12-30:
+a compressed or patched copy isn't read. Its addresses are the decompilation's symbol file's,
+for the very program on that disc, and its fields are where the console's own compiler target puts them
+(`tools/probes/tp-probe.mjs`, `plugin/twilight-princess/gamecube/builds.ts`). Everything past that is shared with the port.
 
 The maps are built from the player's own US GameCube disc image (a plain `.iso`, the one Dusklight plays
 from): 99 places, in a minute or two, and the pictures of the items, bugs and fish.
@@ -121,12 +127,12 @@ as the lists are, and aren't there at all in a game not known to be the original
 - **Can be wrong:** Missions, for whoever skips a part of the story by a trick: Next goes back to the first part left open.
 - **Can be wrong:** Poe Souls, for whoever gets two souls of one Poe by a trick: the count is one over the rows ticked.
 - **Can be wrong:** Link below a room's lowest floor in a dungeon (at the bottom of a pit) may show on its highest.
-- **Not supported:** the GameCube and Wii games in an emulator, discs other than the US GameCube one for
-  the maps, and any Dusklight release not listed above.
+- **Not supported:** the Wii game, discs other than the US GameCube one (to play or for the maps), and any Dusklight release not listed above.
 
 ## Verification
 
 - The numbers of `builds.ts` are held to the tools' own output by a test, for all three builds.
+- The US disc's table is held to the probe's saved output by a test, and a made-up game gives the same state on the disc as on the port.
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.

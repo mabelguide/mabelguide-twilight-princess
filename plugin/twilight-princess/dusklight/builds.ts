@@ -20,9 +20,6 @@ const GAME_INFO = {
     player: 0x98c8,
 } as const;
 
-/** dStage_startStage_c */
-export const START_STAGE = { name: 0x0, layer: 0xb, bytes: 0xc, nameBytes: 8 } as const;
-
 /** fopAc_ac_c: the fields up to `bytes` are read in one go. */
 export interface ActorOffsets {
     readonly name: number;

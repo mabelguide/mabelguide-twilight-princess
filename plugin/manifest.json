@@ -55,6 +55,12 @@
           "name": "dusklight.exe",
           "kind": "program",
           "version": "2.0.4"
+        },
+        {
+          "id": "GZ2E01.00",
+          "name": "GZ2E01 rev 0 (Twilight Princess US)",
+          "kind": "image",
+          "sha1": "d7b6e448de115bd2876d51262d300a1348122949"
         }
       ]
     }

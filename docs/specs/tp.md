@@ -54,3 +54,5 @@ and layouts only: no positions, maps, pictures or text of the game's.
   original game alone, and a wolf only once its stone is howled at.
 - **TP-25** Next's mark on the Map fits what stands there: a person, a fight or a thing; a key, a sword and a shield have the
   game's own picture.
+- **TP-26** The US GameCube disc is read in an emulator (Dolphin, RetroArch's too) from its own table, and gives the
+  same page as the PC port. No other disc, and no patched copy of that one, is read.

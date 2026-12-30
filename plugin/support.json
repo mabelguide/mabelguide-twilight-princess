@@ -17,6 +17,11 @@
       "id": "89decd93e862844eb28a88d4f33c56a3",
       "label": "Dusklight 2.0.4, Windows (not run)",
       "verification": "unit_only"
+    },
+    {
+      "id": "GZ2E01.00",
+      "label": "GameCube, US disc, in an emulator (not run)",
+      "verification": "unit_only"
     }
   ],
   "map": {

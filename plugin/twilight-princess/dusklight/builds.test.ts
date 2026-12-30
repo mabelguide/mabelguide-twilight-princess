@@ -10,7 +10,8 @@ import {
     VISITED_BYTES,
     VISITED_TABLES,
 } from '../save-block.js';
-import { DUSKLIGHT_BUILDS, START_STAGE } from './builds.js';
+import { START_STAGE } from '../sample.js';
+import { DUSKLIGHT_BUILDS } from './builds.js';
 
 /*
  * The tables against the tools' own output: `symbols-*` is each release's symbol table (the names

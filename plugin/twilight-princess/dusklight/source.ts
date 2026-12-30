@@ -1,20 +1,14 @@
 /*! Derived from TwilitRealm/dusklight (CC0-1.0): which globals hold the running game */
-import { guard, type Bytes } from '@gameslate/sdk';
-import { seqlockSample, type GameMemory, type GamePlugin } from '@gameslate/sdk/plugin';
+import { guard } from '@gameslate/sdk';
+import type { GameMemory, GamePlugin } from '@gameslate/sdk/plugin';
 import { GAME_ID } from '../game-id.js';
+import { sampleGame, stageName, START_STAGE } from '../sample.js';
 import { SAVE_BYTES, STAGE_BITS_BYTES } from '../save-block.js';
 import { stateOf, type LinkActor, type RawGame } from '../state.js';
-import { DUSKLIGHT_BUILDS, START_STAGE, type DusklightBuild } from './builds.js';
+import { DUSKLIGHT_BUILDS, type DusklightBuild } from './builds.js';
 import { readItems } from './game-mode.js';
 
 /* Dusklight, the PC port of Twilight Princess: a native program, read by each release's own table. */
-
-/** A stage's name: at most 8 bytes, ended by a NUL when shorter. */
-function stageName(bytes: Bytes): string {
-    const end = bytes.indexOf(0, START_STAGE.name);
-    const most = START_STAGE.name + START_STAGE.nameBytes;
-    return bytes.toString('latin1', START_STAGE.name, end < 0 || end > most ? most : end);
-}
 
 function readLink(memory: GameMemory, build: DusklightBuild, at: bigint): LinkActor | null {
     const o = build.actor;
@@ -59,13 +53,10 @@ function readOnce(memory: GameMemory, build: DusklightBuild): RawGame | null {
 
 export function readDusklight(memory: GameMemory, build: DusklightBuild): RawGame | null {
     const frames = memory.moduleBase + BigInt(build.globals.frames);
-    const sampled = seqlockSample(
+    return sampleGame(
         () => memory.read(frames, 4)?.readUInt32LE(0) ?? null,
-        /* 'failed', not null, which would stop the retries: an actor freed under the read is gone
-         * with its frame, and the next try is whole */
-        () => readOnce(memory, build) ?? 'failed',
+        () => readOnce(memory, build),
     );
-    return sampled === null || sampled.value === 'failed' ? null : sampled.value;
 }
 
 const label = (b: DusklightBuild) => `Dusklight ${b.version} (${b.os === 'linux' ? 'Linux' : 'Windows'})`;

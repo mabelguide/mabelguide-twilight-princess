@@ -11,6 +11,7 @@ import { buildPlugin } from '@gameslate/sdk/build';
 import { inspectPlugin, loadQuickJs, readPluginManifest } from '@gameslate/sdk/host';
 import { expect, it } from 'vitest';
 import { FakeDusklight, LINUX_204 } from './twilight-princess/dusklight/fake-game.fixtures.js';
+import { FakeGameCube } from './twilight-princess/gamecube/fake-game.fixtures.js';
 
 /*
  * Building the bundle and loading it in QuickJS took 4.1-4.4 s for gameslate-n64 at a load average
@@ -43,8 +44,11 @@ it(
             now: stillClock,
         });
         if (typeof plugin === 'string') throw new Error(plugin);
-        const game = new FakeDusklight(LINUX_204);
-        const state = plugin.live.sources[0]?.createSession(game.memory)?.poll();
+        const [ported, onDisc] = plugin.live.sources;
+        const state = ported?.createSession(new FakeDusklight(LINUX_204).memory)?.poll();
+        /* the same game on its disc gives the same state */
+        const { provenance: _, ...same } = state ?? {};
+        expect(onDisc?.createSession(new FakeGameCube().memory)?.poll()).toMatchObject(same);
         expect(state?.inventory).toEqual(['wallet']);
         expect(state?.counters).toMatchObject({ hearts: 2.75, heartsMax: 3, rupees: 12 });
         /* a condition on a flag the decoder never sends reads "not tracked" for good, and nothing
