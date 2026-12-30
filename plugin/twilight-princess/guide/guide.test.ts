@@ -164,6 +164,15 @@ describe('TP-29: what each thing does', () => {
         expect(held(withBow)).toEqual(["Hero's Bow", 'Wallet']);
         expect(pagesIn(withBow)).toContain('Items');
     });
+
+    /* Dusklight's d_save.cpp: getRupeeMax, with its biggerWallets off and on */
+    it.each([['Wallet', '300', '500'], ['Big Wallet', '600', '1,000'], ['Giant Wallet', '1,000', '2,000']])(
+        'says what a %s holds in the game and with Dusklight’s own setting',
+        (title, holds, bigger) => {
+            const said = ITEM_GUIDE.entries.find(e => e.title === title)?.summary;
+            expect(said).toBe(`Holds ${holds} rupees. Dusklight’s Bigger Wallets setting makes it ${bigger}.`);
+        },
+    );
 });
 
 /** Each move's proof: the game's own function for it. */

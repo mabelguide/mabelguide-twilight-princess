@@ -11,6 +11,8 @@ export const PIN_CATEGORIES = {
     story: 'story',
     storyFights: 'story-fights',
     storyThings: 'story-things',
+    /* the core's own word: it draws a boss's red ring and skull by it */
+    bosses: 'bosses',
     hearts: 'hearts',
     bugs: 'bugs',
     poes: 'poes',
@@ -23,6 +25,7 @@ export const CATEGORY_LIST: PinCategory[] = [
     { id: PIN_CATEGORIES.doors, label: 'Doors', shownByDefault: true, icon: 'door' },
     { id: PIN_CATEGORIES.story, label: 'Next: someone to see', shownByDefault: true, icon: 'npc' },
     { id: PIN_CATEGORIES.storyFights, label: 'Next: a fight', shownByDefault: true, icon: 'enemy' },
+    { id: PIN_CATEGORIES.bosses, label: 'Next: a boss', shownByDefault: true, icon: 'enemy' },
     { id: PIN_CATEGORIES.storyThings, label: 'Next: a thing', shownByDefault: true, icon: 'switch' },
     { id: PIN_CATEGORIES.hearts, label: 'Pieces of Heart', shownByDefault: true, icon: 'health', doneWord: 'Collected' },
     { id: PIN_CATEGORIES.bugs, label: 'Golden Bugs', shownByDefault: true, icon: 'bonus', doneWord: 'Found' },

@@ -99,9 +99,9 @@ const GUIDES: readonly Guide[] = [
     it('zora-armor', 'Zora Armor', 'Breathe and swim under water. Fire and ice hurt ten times as much in it, so change once you are dry.'),
     it('magic-armor', 'Magic Armor', 'A hit costs rupees, not hearts, and wearing it costs a few all the time. With none left it is only heavy.'),
     it('shadow-crystal', 'Shadow Crystal', 'With it Midna turns you into a wolf and back, wherever nobody is near to see.'),
-    it('wallet', 'Wallet', 'Holds 300 rupees in the original.'),
-    it('big-wallet', 'Big Wallet', 'Holds 600 rupees in the original.'),
-    it('giant-wallet', 'Giant Wallet', 'Holds 1,000 rupees in the original.'),
+    it('wallet', 'Wallet', 'Holds 300 rupees. Dusklight’s Bigger Wallets setting makes it 500.'),
+    it('big-wallet', 'Big Wallet', 'Holds 600 rupees. Dusklight’s Bigger Wallets setting makes it 1,000.'),
+    it('giant-wallet', 'Giant Wallet', 'Holds 1,000 rupees. Dusklight’s Bigger Wallets setting makes it 2,000.'),
 ];
 
 export const ITEM_GUIDE: ReferenceSection = {

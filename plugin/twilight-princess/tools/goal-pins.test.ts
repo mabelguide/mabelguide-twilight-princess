@@ -2,6 +2,7 @@ import type { MapLandmark } from '@gameslate/sdk';
 import { describe, expect, it } from 'vitest';
 import { placeNamed } from '../story/step.js';
 import type { ActorList, PlacedActor } from './chunks.js';
+import { STORY } from '../story/walkthrough.js';
 import { withGoals, type GoalRoom } from './goal-pins.js';
 
 const actor = (name: string, x: number, layer = '', list: ActorList = 'ACTR'): PlacedActor => ({
@@ -20,9 +21,21 @@ describe('TP-19: where a step ends, on the map', () => {
         expect(found).toEqual([
             {
                 id: 'goal_auru', label: 'Auru', world: [90, 5, 7], kind: 'poi', category: 'story',
+                context: STORY.flatMap(c => c.steps).find(s => s.id === 'auru')?.text,
                 goal: { locationId: 'lake-hylia', pinId: 'goal_auru' },
             },
         ]);
+    });
+
+    it('is a boss’s own mark in a boss’s room, saying how to beat it and no sooner than the step may', () => {
+        const [stallord] = goalsOf("Arbiter's Grounds, boss's room", [room(50, [actor('B_ds', 1)])]);
+        expect(stallord).toMatchObject([{ label: 'Stallord', category: 'bosses', context: expect.stringContaining('Spinner') }]);
+        const [zant] = goalsOf('Palace of Twilight, throne room', [room(10, [actor('zanB', 1, '0')])]);
+        const step = STORY.flatMap(c => c.steps).find(s => s.id === 'zant');
+        expect(zant).toMatchObject([{ category: 'bosses', contextRevealWhen: step?.revealWhen }]);
+        expect(step?.revealWhen).toBeDefined();
+        /* a fight in the open is no boss */
+        expect(goalsOf('Hyrule Field', [room(13, [actor('E_rdy', 1, 'e')])])[0]?.map(p => p.category)).toEqual(['story-fights']);
     });
 
     it('is the chest itself, and the way out itself, each still drawn as before', () => {

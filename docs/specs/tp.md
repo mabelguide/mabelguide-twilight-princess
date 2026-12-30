@@ -43,6 +43,7 @@ and layouts only: no positions, maps, pictures or text of the game's.
   mode swap them.
 - **TP-19** Every step ends at a spot on its place's Map, found on the player's disc and marked while the step is
   Next, in the step's own words; or a written reason says why no one spot is right.
+  A mark made for the step says how when it is tapped, and a boss's is drawn as the app draws bosses.
 - **TP-20** Pieces of Heart (45), Poe souls (60), Golden Bugs (24) and Hidden Skills (7) are lists of rows, each ticked
   by the game's own bit or switch for that one. Each says its place, where to look, and what it takes.
 - **TP-21** What a row's words ask for is in its needs, by the names Items uses, and so is what the way to it takes. A

@@ -19,7 +19,7 @@ export const RIDER_HAS_HER_FIELD: Condition = eventSet(0x0501);
 
 const buttons: ReferenceRow[] = [
     { label: 'Move', detail: 'Tilt it a little to walk, all the way to run.', buttons: ['stick'] },
-    { label: 'What the A sign says', detail: 'Talk, open, lift, climb, read: the sign on the screen changes with what is near.', buttons: ['A'], short: 'What its sign says' },
+    { label: 'What the A sign says', detail: 'Talk, open, lift, climb, read: the sign on the screen changes with what is near.', buttons: ['A'], short: 'The action shown on screen' },
     { label: 'Sword', detail: 'Draws it, then swings it. Tilt the stick, or lock on, for another cut.', buttons: ['B'] },
     { label: 'The items you set', detail: 'One on each. Press for most, hold to aim or to swing round.', buttons: ['X', 'Y'], short: 'Your two items' },
     { label: 'Lock on', detail: 'Keeps you facing one thing, with your shield up. The Options screen changes it from a hold to a press.', buttons: ['L'], when: ['held'] },

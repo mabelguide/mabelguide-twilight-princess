@@ -1,4 +1,4 @@
-import { guard, type MapLandmark } from '@gameslate/sdk';
+import { guard, type Condition, type MapLandmark } from '@gameslate/sdk';
 import { PIN_CATEGORIES } from '../pin-categories.js';
 import type { Place } from '../places.js';
 import { goalPinId, STORY } from '../story/walkthrough.js';
@@ -20,13 +20,15 @@ const BOSS_DOOR = /^L\dBdoor$/;
 const ONE_SPOT = 1000;
 
 /* what fights, by the disc's own names; the last is the usurper on the throne */
+const BOSS_PLACE = /, (mini)?boss's room$|, throne room$/;
 const FIGHT = /^(E_|B_|zanB$)/;
 /* what is neither met nor fought: a stone to push, a thing to take, a spot to stand at */
 const THINGS: ReadonlySet<string> = new Set([
     'BbKago', 'BigVolc', 'Digholl', 'FSeirei', 'MR_Scrw', 'Obj_key', 'SCanCrs', 'SCannon', 'Seirei', 'Sekizoa',
     'TagStat', 'WarpBrg', 'Wchain', 'ZelR', 'ZelRo', 'mstrsrd', 'smgdoor', 'sword', 'wshield', 'zrZ',
 ]);
-export function goalCategory(thing: string): { category: string } {
+export function goalCategory(thing: string, place = ''): { category: string } {
+    if (FIGHT.test(thing) && BOSS_PLACE.test(place)) return { category: PIN_CATEGORIES.bosses };
     if (FIGHT.test(thing)) return { category: PIN_CATEGORIES.storyFights };
     return THINGS.has(thing) ? { category: PIN_CATEGORIES.storyThings } : { category: PIN_CATEGORIES.story };
 }
@@ -41,12 +43,16 @@ export interface GoalRoom {
 interface PlaceGoal {
     readonly id: string;
     readonly goal: Goal;
+    /** what the step says, for the card of a pin of its own */
+    readonly text: string;
+    readonly revealWhen?: Condition;
 }
 
 const goalsIn = (place: Place): PlaceGoal[] =>
     STORY.flatMap(c => c.steps).flatMap(step => {
         const id = goalPinId(step);
-        return id !== undefined && step.goal?.in === place.name ? [{ id, goal: step.goal }] : [];
+        return id !== undefined && step.goal?.in === place.name ? [{ id, goal: step.goal, text: step.text, ...(step.revealWhen ? { revealWhen: step.revealWhen } : {}) }]
+            : [];
     });
 
 const tenth = (n: number): number => Math.round(n * 10) / 10;
@@ -85,7 +91,7 @@ function findOwnPin(
 /** The place's rooms with the story's goals among their pins. */
 export function withGoals<R extends GoalRoom>(place: Place, rooms: readonly R[]): R[] {
     let out = [...rooms];
-    for (const { id, goal } of goalsIn(place)) {
+    for (const { id, goal, text, revealWhen } of goalsIn(place)) {
         const ref = { locationId: place.id, pinId: id };
         const { at } = goal;
         if ('thing' in at) {
@@ -98,7 +104,9 @@ export function withGoals<R extends GoalRoom>(place: Place, rooms: readonly R[])
                 label: goal.label,
                 world: [tenth(x), tenth(y), tenth(z)],
                 kind: 'poi',
-                ...goalCategory(at.thing),
+                ...goalCategory(at.thing, place.name),
+                context: text,
+                ...(revealWhen ? { contextRevealWhen: revealWhen } : {}),
                 goal: ref,
             };
             out = out.map(r => (r === room ? { ...r, pins: [...r.pins, pin] } : r));
