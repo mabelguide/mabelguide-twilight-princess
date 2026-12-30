@@ -86,8 +86,8 @@ held.
 Five pages, in our own words: Controls (the GameCube's pad, a set of buttons for each thing Link may be doing, and where
 Dusklight puts them on a PC's pad), Items (what each thing you hold does), Enemies and Bosses (how to beat each), and
 How it works. An enemy's name shows once Link has been in a room that holds it, a boss's once he has walked in on it, and
-a hidden skill once it is learned; a page with nothing to tell yet is left out. The facts are the game's own code's; no
-page has been opened beside the real game yet. There are no pictures of enemies, no list of who is who and no story so
+a hidden skill once it is learned; a page with nothing to tell yet is left out. The facts are the game's own code's; only
+Controls has been opened beside the real game, and no tip has been tried in a fight. There are no pictures of enemies, no list of who is who and no story so
 far. Dusklight's own extra buttons, and keys the player sets there, aren't read.
 
 ### Missions
@@ -152,7 +152,17 @@ as the lists are, and aren't there at all in a game not known to be the original
 - Those saves are zsrtp/tpgz's practice files (`res/save_files/hundo/` on GitHub, taken 2026-12-29), put on a memory card
   as they are: `spr_bk.bin` (sha1 `161251be0023b07835205e39178e87c9635fcbb2`) and `post_gm.bin`
   (sha1 `2cedb7c650ff3c097d46bc4c40638d66326cdeb7`).
-- Not seen on the disc: a door between two rooms, a chest opened, Items beside the game's own menus, a run longer than three minutes.
+- 2026-12-30, the same way, two more runs (`verify/disc-chest.steps`, `verify/disc-items.steps`). In Hyrule Castle a chest was
+  opened: the 10 rupees came in and its pin turned to a tick as the lid went up. There and in Snowpeak Ruins, Items agreed with the
+  item ring and the Collection screen (arrows, bombs, seeds, wallet, Poe souls, the Big Key), the Map's floor with the game's own
+  map, the place with the name on the screen, and Next with the place in the story. The castle's save is `hc_tower.bin` of
+  the same set
+  (sha1 `6dc03eded46a5c3362c1b864b733ceba79afb9da` as published), with its start moved to another room of the castle by hand.
+- That core freezes: 11 of 17 runs stopped, seven while booting, three around the title and one in play, with no graphics
+  error in the log and every thread of the emulator waiting where that was looked at. No run was made without the app beside
+  it, so that the app plays no part is likely, not shown.
+- Not seen on the disc: a door between two rooms (`verify/disc-door.steps` is written; its one try froze
+  while booting), the name shown on entering Kakariko, a run longer than three minutes.
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.

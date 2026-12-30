@@ -144,7 +144,7 @@
     },
     "map.clearsFound": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux): a chest opened, and its pin ticked on the Map"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc): a chest opened, and its pin ticked on the Map"
     },
     "map.nextMarked": {
       "state": "yes",
@@ -158,26 +158,26 @@
     },
     "items.carried": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc), against its own screens"
     },
     "items.equipment": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc), against its own screens"
     },
     "items.counts": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc), against its own screens"
     },
     "items.vitals": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc), against its own screens"
     },
     "items.level": {
       "state": "no"
     },
     "items.gamePictures": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), against its own screens"
+      "seen": "On the real game (Dusklight 2.0.4, Linux, and the US disc), against its own screens"
     },
     "items.details": {
       "state": "no"
@@ -192,11 +192,11 @@
     },
     "missions.main": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), from four shared saves"
+      "seen": "On the real game: Dusklight 2.0.4 on Linux from four shared saves, the US disc from three"
     },
     "missions.walkthrough": {
       "state": "yes",
-      "seen": "On the real game (Dusklight 2.0.4, Linux), from four shared saves"
+      "seen": "On the real game: Dusklight 2.0.4 on Linux from four shared saves, the US disc from three"
     },
     "missions.side": {
       "state": "yes",
@@ -222,11 +222,11 @@
     },
     "ref.controls": {
       "state": "yes",
-      "seen": "On a made-up game; not opened on the real one"
+      "seen": "Opened beside the US disc's game; its buttons not pressed one by one"
     },
     "ref.controllerPicture": {
       "state": "yes",
-      "seen": "On a made-up game; not opened on the real one"
+      "seen": "Opened beside the US disc's game; its buttons not pressed one by one"
     },
     "ref.onScreen": {
       "state": "no"
