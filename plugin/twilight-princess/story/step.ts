@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): that a room's visited bit, a boss's fall and a piece's own bit are kept in the save (d_com_inf_game.cpp's dComIfGs_onVisitedRoom, d_save.h's dSv_memBit_c, d_a_obj_bosswarp.cpp) */
-import { guard, type Condition } from '@gameslate/sdk';
+import { guard, type Condition } from '@mabelguide/sdk';
 import { PLACES } from '../places.js';
 import { eventSet, itemGot } from '../save-flags.js';
 

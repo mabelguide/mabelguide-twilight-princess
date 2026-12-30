@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the switch a Poe raises as Link takes its soul (d_a_e_hp.cpp, d_a_e_po.cpp) */
-import type { CollectibleEntry, Condition } from '@gameslate/sdk';
+import type { CollectibleEntry, Condition } from '@mabelguide/sdk';
 import { switchOn } from '../save-flags.js';
 import { DUNGEON } from '../story/step.js';
 import { sideEntry, type SideRow } from './row.js';

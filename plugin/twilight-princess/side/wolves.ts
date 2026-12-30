@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): which wolf answers which howling stone, and the flags of both (d_a_npc_gwolf.cpp, d_a_npc_kn.cpp, d_a_obj_wind_stone.cpp) */
-import type { Condition } from '@gameslate/sdk';
+import type { Condition } from '@mabelguide/sdk';
 import { eventSet } from '../save-flags.js';
 
 /*

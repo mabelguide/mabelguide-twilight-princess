@@ -1,5 +1,5 @@
 /*! Derived from TwilitRealm/dusklight (CC0-1.0): GameModeManager's current mode and the two modes that leave the items where they are (src/dusk/mods/game_mode) */
-import type { GameMemory } from '@gameslate/sdk/plugin';
+import type { GameMemory } from '@mabelguide/sdk/plugin';
 import type { Items } from '../state.js';
 import type { StringLayout } from './builds.js';
 

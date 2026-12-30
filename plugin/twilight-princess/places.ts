@@ -1,5 +1,5 @@
 /*! Derived from TwilitRealm/dusklight (CC0-1.0): the stage files and rooms of each place (src/dusk/map_loader_definitions.h), and from zeldaret/tp (CC0-1.0): the title's scene (dComIfG_changeOpeningScene, d_com_inf_game.cpp) */
-import { guardNotNull } from '@gameslate/sdk';
+import { guardNotNull } from '@mabelguide/sdk';
 
 /*
  * Where Link is, as a location of the registry: a stage file, or some of its rooms where one file

@@ -1,4 +1,4 @@
-import { evaluate, type GameState } from '@gameslate/sdk';
+import { evaluate, type GameState } from '@mabelguide/sdk';
 import { expect, it } from 'vitest';
 import { FakeDusklight, LINUX_204, PLAYING } from './dusklight/fake-game.fixtures.js';
 import { dusklightSource } from './dusklight/source.js';

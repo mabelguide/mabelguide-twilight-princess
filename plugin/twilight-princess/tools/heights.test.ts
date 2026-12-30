@@ -1,4 +1,4 @@
-import { decodeHeights, isValidAssetOutput, type FloorplanLayer } from '@gameslate/sdk';
+import { decodeHeights, isValidAssetOutput, type FloorplanLayer } from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { BRIDGE_OUTLINE, groundEdges, groundHeights, groundLines, heightAt, GROUND_OUTLINE, shadeGround, type GroundEdge } from './heights.js';
 import type { Triangle } from './raster.js';

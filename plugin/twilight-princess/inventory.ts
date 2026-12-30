@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): which fields the item wheel and the collection screen read (d_save.cpp, d_menu_collect.cpp) */
-import type { Bytes, CatalogueItem, CatalogueLayout, CatalogueSlot } from '@gameslate/sdk';
+import type { Bytes, CatalogueItem, CatalogueLayout, CatalogueSlot } from '@mabelguide/sdk';
 import {
     BAG_CONTENTS,
     BAG_SLOTS,

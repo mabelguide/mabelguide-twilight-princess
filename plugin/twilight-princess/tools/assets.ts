@@ -1,6 +1,6 @@
 /*! Derived from zeldaret/tp (CC0-1.0): where a stage's files are on the disc and in its archives (dStage_roomInit, d_stage.cpp; getRoomDzs, d_map_path_dmap.cpp) */
-import { guard, isCoreInput, type AssetList, type AssetOutput, type InputFile } from '@gameslate/sdk';
-import type { AssetExtractor } from '@gameslate/sdk/plugin';
+import { guard, isCoreInput, type AssetList, type AssetOutput, type InputFile } from '@mabelguide/sdk';
+import type { AssetExtractor } from '@mabelguide/sdk/plugin';
 import { findBuildId, openGcDisc, type GcDisc } from '../../gamecube/disc.js';
 import { getArchiveFile, readArchive } from '../../gamecube/rarc.js';
 import { ICON_ARCHIVES } from '../icons.js';

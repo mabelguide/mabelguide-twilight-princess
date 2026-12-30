@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the collision's layout (KC_Header and KC_PrismData, d_bg_w_kcol.h; sBgPlc, d_bg_plc.h), a triangle's corners as dBgWKCol::GetTriPnt makes them, the surface bits dBgPc reads (d_bg_pc.h), cBgW_CheckBGround, and what Link's ground checks make of them (d_a_alink.cpp) */
-import { Bytes, guard } from '@gameslate/sdk';
+import { Bytes, guard } from '@mabelguide/sdk';
 
 /*
  * A room's collision: `kcl/room.kcl`, triangles held as prisms, and `plc/room.plc`, what each kind of

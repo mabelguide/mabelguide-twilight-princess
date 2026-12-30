@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the bit the game keeps for each Piece of Heart (d_a_demo_item.cpp, d_a_tbox.cpp, d_a_obj_life_container.cpp) */
-import type { CollectibleEntry, Condition } from '@gameslate/sdk';
+import type { CollectibleEntry, Condition } from '@mabelguide/sdk';
 import { eventSet } from '../save-flags.js';
 import type { Placed } from '../story/step.js';
 import { DUNGEON } from '../story/step.js';

@@ -5,7 +5,7 @@ import {
     type CatalogueItem,
     type CollectibleSet,
     type GameState,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { collectibles } from './collection.js';
 import { FakeDusklight, LINUX_204, PLAYING, type FakeState } from './dusklight/fake-game.fixtures.js';

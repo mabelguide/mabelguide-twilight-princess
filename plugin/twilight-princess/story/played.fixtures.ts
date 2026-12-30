@@ -1,4 +1,4 @@
-import type { GameState } from '@gameslate/sdk';
+import type { GameState } from '@mabelguide/sdk';
 import { FakeDusklight, LINUX_204, PLAYING, type FakeState } from '../dusklight/fake-game.fixtures.js';
 import { dusklightSource } from '../dusklight/source.js';
 import { NO_ITEM, SLOTS } from '../items.js';

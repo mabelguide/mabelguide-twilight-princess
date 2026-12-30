@@ -1,4 +1,4 @@
-import { guard, type Condition, type MapLandmark } from '@gameslate/sdk';
+import { guard, type Condition, type MapLandmark } from '@mabelguide/sdk';
 import { PIN_CATEGORIES } from '../pin-categories.js';
 import type { Place } from '../places.js';
 import { VANILLA } from '../side/row.js';

@@ -1,7 +1,7 @@
-import { Bytes, type InputFile } from '@gameslate/sdk';
+import { Bytes, type InputFile } from '@mabelguide/sdk';
 
 /*
- * Copied from gameslate-gamecube's plugin/gamecube/disc.ts at 6f38418 (this project's own code): a plugin repo
+ * Copied from mabelguide-gamecube's plugin/gamecube/disc.ts at 6f38418 (this project's own code): a plugin repo
  * can't import another's. A fault fixed in one is fixed in both.
  *
  * A GameCube disc image (a plain .iso/.gcm: Dolphin's compressed RVZ, GCZ and WIA aren't read):

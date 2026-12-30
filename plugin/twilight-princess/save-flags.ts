@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): d_save.cpp's isTbox, isVisitedRoom, isStageBossEnemy, isCollectCrystal, isCollectMirror, isFirstBit, isEventBit, isLetterGetFlag, isDungeonItem, getSave and putSave, and d_stage.cpp's dStage_stagInfoInit */
-import { guard, type Bytes, type Condition } from '@gameslate/sdk';
+import { guard, type Bytes, type Condition } from '@mabelguide/sdk';
 import {
     EVENT_BYTES,
     NO_TABLE,

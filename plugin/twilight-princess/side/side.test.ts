@@ -1,4 +1,4 @@
-import { evaluate, getCollectibleStatus, type CollectibleEntry, type Condition, type GameState } from '@gameslate/sdk';
+import { evaluate, getCollectibleStatus, type CollectibleEntry, type Condition, type GameState } from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { FakeDusklight, LINUX_204, PLAYING, type FakeState } from '../dusklight/fake-game.fixtures.js';
 import { dusklightSource } from '../dusklight/source.js';

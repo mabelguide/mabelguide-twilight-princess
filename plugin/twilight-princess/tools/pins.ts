@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): a chest's number (d_a_tbox.h), a door's rooms and exit (d_door_param2.cpp), a scene exit's number and kind (d_a_scene_exit.cpp, d_a_scene_exit2.cpp), and which object each name is (d_stage.cpp's l_objectName) */
-import { guard, type MapLandmark } from '@gameslate/sdk';
+import { guard, type MapLandmark } from '@mabelguide/sdk';
 import { PIN_CATEGORIES } from '../pin-categories.js';
 import { findExitPlace, roomLabel, type Place } from '../places.js';
 import { chestOpened } from '../save-flags.js';

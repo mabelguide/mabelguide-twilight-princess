@@ -1,4 +1,4 @@
-import { guard, type Condition, type Walkthrough } from '@gameslate/sdk';
+import { guard, type Condition, type Walkthrough } from '@mabelguide/sdk';
 import { ELDIN_CHAPTERS } from './eldin.js';
 import { LANAYRU_CHAPTERS } from './lanayru.js';
 import { MIRROR_CHAPTERS } from './mirror.js';

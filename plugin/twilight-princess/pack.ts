@@ -1,4 +1,4 @@
-import { themeFromSeeds, type CounterRowCell, type GamePack, type GameState } from '@gameslate/sdk';
+import { themeFromSeeds, type CounterRowCell, type GamePack, type GameState } from '@mabelguide/sdk';
 import { GAME_ID } from './game-id.js';
 import { CATEGORY_LIST, pinRules } from './pin-categories.js';
 import { collectibles, collectionCounters } from './collection.js';

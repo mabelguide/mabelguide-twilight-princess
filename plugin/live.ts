@@ -1,4 +1,4 @@
-import type { PluginModule } from '@gameslate/sdk/plugin';
+import type { PluginModule } from '@mabelguide/sdk/plugin';
 import { dusklightSource } from './twilight-princess/dusklight/source.js';
 import { gamecubeSource } from './twilight-princess/gamecube/source.js';
 import { twilightPrincessPack } from './twilight-princess/pack.js';

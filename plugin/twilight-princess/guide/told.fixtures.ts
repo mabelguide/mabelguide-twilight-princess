@@ -5,7 +5,7 @@ import {
     type GameState,
     type ReferenceEntry,
     type ReferenceSection,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { HIDDEN_SKILLS } from '../collection.js';
 import { BAG_SLOTS, bagId, BOTTLE_SLOTS, bottleId } from '../items.js';
 import { twilightPrincessPack } from '../pack.js';

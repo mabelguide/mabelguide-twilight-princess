@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): which globals hold the running game (d_com_inf_game.h, d_stage.h, c_counter.h) */
-import type { GameMemory, GamePlugin } from '@gameslate/sdk/plugin';
+import type { GameMemory, GamePlugin } from '@mabelguide/sdk/plugin';
 import { GAME_ID } from '../game-id.js';
 import { sampleGame, stageName, START_STAGE } from '../sample.js';
 import { SAVE_BYTES, STAGE_BITS_BYTES } from '../save-block.js';

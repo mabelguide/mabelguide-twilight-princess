@@ -1,4 +1,4 @@
-import type { Condition, Manual, ReferenceSection } from '@gameslate/sdk';
+import type { Condition, Manual, ReferenceSection } from '@mabelguide/sdk';
 import { CONTROLS } from './controls.js';
 import { BOSS_GUIDE, ENEMY_GUIDE } from './foes.js';
 import { HOW_IT_WORKS } from './how-it-works.js';

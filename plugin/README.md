@@ -1,6 +1,6 @@
 # The Legend of Zelda: Twilight Princess
 
-<!-- gameslate:game-support:start -->
+<!-- mabel:game-support:start -->
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 
 Map 14 of 32, Items 7 of 9, Missions 6 of 8, Manual 8 of 14, Chat 0 of 3
 
-<!-- gameslate:game-support:end -->
+<!-- mabel:game-support:end -->
 
 ## Builds & Asset Extraction
 
@@ -21,7 +21,7 @@ checked against its own debug file only. Any other release is refused, never gue
 How a new release is taken in: `docs/dusklight-releases.md`.
 
 The US GameCube disc is read in RetroArch's Dolphin core, known by its id and its whole image's
-sha1 `d7b6e448de115bd2876d51262d300a1348122949`, from `gameslate drive sha1` on the PC, 2026-12-30:
+sha1 `d7b6e448de115bd2876d51262d300a1348122949`, from `mabel drive sha1` on the PC, 2026-12-30:
 a compressed or patched copy isn't read. Its addresses are the decompilation's symbol file's,
 for the very program on that disc: the disc's own `main.dol`, taken out by its header (offset at 0x420, length from its sections)
 and hashed with Python's `hashlib` on 2026-12-30, is `4997d93b9692620c40e90374a0f1dbf0e4889395`, the sha1 zeldaret/tp's

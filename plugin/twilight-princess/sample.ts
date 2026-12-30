@@ -1,6 +1,6 @@
 /*! Derived from zeldaret/tp (CC0-1.0): dStage_startStage_c (d_stage.h) */
-import type { Bytes } from '@gameslate/sdk';
-import { seqlockSample } from '@gameslate/sdk/plugin';
+import type { Bytes } from '@mabelguide/sdk';
+import { seqlockSample } from '@mabelguide/sdk/plugin';
 import type { RawGame } from './state.js';
 
 /* What reading the running game takes on every build. */

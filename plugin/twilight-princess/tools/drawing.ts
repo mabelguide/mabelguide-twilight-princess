@@ -1,10 +1,10 @@
-import type { FloorplanLayer, MapLandmark } from '@gameslate/sdk';
+import type { FloorplanLayer, MapLandmark } from '@mabelguide/sdk';
 import type { Loop } from './raster.js';
 
 /*
  * How a map frames the world and what it draws: world (x, z) → map (u, v) on a 1000 × 950
  * canvas, u = scale·x + tx, v = scale·z + ty (z grows down the page, as the game's own map has south).
- * Copied from gameslate-gamecube's plugin/wind-waker/tools/drawing.ts (this project's own MIT code: a plugin
+ * Copied from mabelguide-gamecube's plugin/wind-waker/tools/drawing.ts (this project's own MIT code: a plugin
  * repo can't import another's), as are heights.ts and raster.ts.
  */
 

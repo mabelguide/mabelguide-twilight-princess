@@ -7,7 +7,7 @@ import {
     spoilerProblems,
     type GameState,
     type ReferenceEntry,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { findLocalEnv } from '../../../tools/local-env.mjs';
 import { HIDDEN_SKILLS } from '../collection.js';

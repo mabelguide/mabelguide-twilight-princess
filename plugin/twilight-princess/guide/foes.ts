@@ -1,4 +1,4 @@
-import type { Condition, ReferenceEntry, ReferenceRow, ReferenceSection } from '@gameslate/sdk';
+import type { Condition, ReferenceEntry, ReferenceRow, ReferenceSection } from '@mabelguide/sdk';
 import { HIDDEN_SKILLS, type SkillName } from '../collection.js';
 import { BAG_SLOTS, bagId, BOTTLE_SLOTS, bottleId } from '../items.js';
 import { been, eventSet } from '../save-flags.js';

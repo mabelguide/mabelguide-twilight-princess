@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): a loose piece's number (d_a_obj_life_container.cpp), a Poe's switch (d_a_e_hp.cpp, d_a_e_po.cpp), an insect's sex (d_a_obj_ari.cpp), and a howling stone's and a golden wolf's number (d_a_obj_wind_stone.cpp, d_a_npc_gwolf.cpp) */
-import type { Condition, MapLandmark } from '@gameslate/sdk';
+import type { Condition, MapLandmark } from '@mabelguide/sdk';
 import { eventSet, itemGot } from '../save-flags.js';
 import { EVENTS } from '../items.js';
 import { BUGS } from '../collection.js';

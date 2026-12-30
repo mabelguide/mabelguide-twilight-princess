@@ -1,4 +1,4 @@
-import { guardNotNull, type Condition } from '@gameslate/sdk';
+import { guardNotNull, type Condition } from '@mabelguide/sdk';
 import { placeNamed } from '../story/step.js';
 import { chapterReached } from '../story/walkthrough.js';
 

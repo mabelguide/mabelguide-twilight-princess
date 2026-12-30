@@ -1,4 +1,4 @@
-import type { PinCategory, PinRule } from '@gameslate/sdk';
+import type { PinCategory, PinRule } from '@mabelguide/sdk';
 import { BUG_SPOTS, bugPinId } from './side/bugs.js';
 import { HEARTS, heartPinId } from './side/hearts.js';
 import { POES, poePinId } from './side/poes.js';

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { goalPinProblems, knownGoalPins, type InputFile, type LocationMeta } from '@gameslate/sdk';
+import { goalPinProblems, knownGoalPins, type InputFile, type LocationMeta } from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { collectibles } from '../collection.js';
 import { PLACES } from '../places.js';

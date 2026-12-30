@@ -1,8 +1,8 @@
 /*! Derived from zeldaret/tww (CC0-1.0): the RARC layout of JKRArchive.h (SArcHeader, SArcDataInfo, SDIDirEntry, SDIFileEntry) */
-import { Bytes, yaz0Decode } from '@gameslate/sdk';
+import { Bytes, yaz0Decode } from '@mabelguide/sdk';
 
 /*
- * Copied from gameslate-gamecube's plugin/gamecube/rarc.ts at 6f38418 (this project's own code): a plugin repo
+ * Copied from mabelguide-gamecube's plugin/gamecube/rarc.ts at 6f38418 (this project's own code): a plugin repo
  * can't import another's. A fault fixed in one is fixed in both.
  *
  * RARC, JSystem's archive (a stage's Stage.arc, a room's Room<n>.arc): a 0x20-byte header, then

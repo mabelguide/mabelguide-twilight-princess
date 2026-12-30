@@ -1,5 +1,5 @@
-import { Bytes } from '@gameslate/sdk';
-import type { GameMemory } from '@gameslate/sdk/plugin';
+import { Bytes } from '@mabelguide/sdk';
+import type { GameMemory } from '@mabelguide/sdk/plugin';
 import { PLAY, putSave, putStageBits, putStartStage, putText, type FakePlay } from '../game-bytes.fixtures.js';
 import { SAVE_BYTES, STAGE_BITS_BYTES } from '../save-block.js';
 import { START_STAGE } from '../sample.js';

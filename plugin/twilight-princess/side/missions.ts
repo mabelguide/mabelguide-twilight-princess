@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the flags of what the people of these quests asked and gave (d_save_event_bit_labels, d_msg_flow.cpp) */
-import { guardNotNull, type CatalogueMission, type Condition, type MissionSection } from '@gameslate/sdk';
+import { guardNotNull, type CatalogueMission, type Condition, type MissionSection } from '@mabelguide/sdk';
 import { eventSet } from '../save-flags.js';
 import { placeNamed } from '../story/step.js';
 import { chapterReached } from '../story/walkthrough.js';

@@ -1,7 +1,7 @@
 # mabelguide-twilight-princess
 
 [![CI](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/ci.yml?query=branch%3Amain) [![Release](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/release.yml/badge.svg)](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/release.yml) [![Audit](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/mabelguide/mabelguide-twilight-princess/actions/workflows/audit.yml?query=branch%3Amain)
-A [Mabel](https://www.npmjs.com/package/@gameslate/sdk) plugin for The Legend of Zelda: Twilight Princess.
+A [Mabel](https://www.npmjs.com/package/@mabelguide/sdk) plugin for The Legend of Zelda: Twilight Princess.
 
 ```bash
 yarn install     # `init` made this a git repository with its files staged and the hook on;
@@ -23,20 +23,20 @@ the review every release gets.
 
 What each game gets, from its `plugin/<game>/README.md` (or `plugin/README.md` in a plugin of one
 game). `yarn support` checks every one against the built code and fails when this table is out of
-date; `yarn gameslate-plugin support plugin --built dist/twilight-princess --write` rewrites it.
+date; `yarn mabel-plugin support plugin --built dist/twilight-princess --write` rewrites it.
 
-<!-- gameslate:support-table:start -->
+<!-- mabel:support-table:start -->
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
 | [The Legend of Zelda: Twilight Princess](plugin/README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (shared saves) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | ref (5) |
 
-<!-- gameslate:support-table:end -->
+<!-- mabel:support-table:end -->
 
 ## Themes
 
 Each game's look comes from four seed colours sampled from its own screens (`themeFromSeeds` in
-`@gameslate/sdk`). `plugin/theme.test.ts` holds every game's text to 4.5:1, its base dark, its
+`@mabelguide/sdk`). `plugin/theme.test.ts` holds every game's text to 4.5:1, its base dark, its
 accent out of the done green, and every two games apart.
 
 ## Maps and assets from the player's files
@@ -55,14 +55,14 @@ copy it to `.env.local` (git-ignored) and fill in your paths.
 ## Verify routes
 
 `verify/` holds routes that run the game to a known moment and check what Mabel reports
-(`gameslate-plugin verify verify/<route>.json`); `verify/README.md` describes the files.
+(`mabel-plugin verify verify/<route>.json`); `verify/README.md` describes the files.
 
 ## Release
 
 Bump the version in `package.json` and `plugin/manifest.json`, then push a `vX.Y.Z` tag. The release
 workflow runs the whole check, then uploads `twilight-princess-X.Y.Z.zip`, its `.sha256` and `manifest.json`.
 Players add the plugin in Mabel's settings (the cog, "Add plugin") with
-`https://github.com/mabelguide/mabelguide-twilight-princess/releases/latest/download/manifest.json`, and GameSlate
+`https://github.com/mabelguide/mabelguide-twilight-princess/releases/latest/download/manifest.json`, and Mabel
 checks that URL for updates.
 
 ## Disclaimer

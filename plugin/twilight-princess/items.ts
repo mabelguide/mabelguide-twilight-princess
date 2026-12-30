@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): item numbers (d_item_data.h), the slot each is kept in (d_item.cpp), the order the item wheel lists them in (d_save.cpp's setLineUpItem) and the story flags (d_save.h) */
-import type { CatalogueItem } from '@gameslate/sdk';
+import type { CatalogueItem } from '@mabelguide/sdk';
 
 /*
  * What Link can carry, by the numbers the save holds. Names are the things' own; nothing here says

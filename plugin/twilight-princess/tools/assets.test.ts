@@ -1,4 +1,4 @@
-import { isValidAssetOutput, type LocationMeta, type MapLandmark } from '@gameslate/sdk';
+import { isValidAssetOutput, type LocationMeta, type MapLandmark } from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { inputFile } from '../../gamecube/fixtures/fake-disc.js';
 import { exits, fakeDisc, fieldMaps, floor, ownMapFile, placed, stag, stageFiles } from '../fixtures/fake-stage.js';

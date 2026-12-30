@@ -1,6 +1,6 @@
 /*! Derived from TwilitRealm/dusklight (CC0-1.0): which globals hold the running game */
-import { guard } from '@gameslate/sdk';
-import type { GameMemory, GamePlugin } from '@gameslate/sdk/plugin';
+import { guard } from '@mabelguide/sdk';
+import type { GameMemory, GamePlugin } from '@mabelguide/sdk/plugin';
 import { GAME_ID } from '../game-id.js';
 import { sampleGame, stageName, START_STAGE } from '../sample.js';
 import { SAVE_BYTES, STAGE_BITS_BYTES } from '../save-block.js';

@@ -5,7 +5,7 @@ import {
     type LocationMeta,
     type MapLandmark,
     type MapLayer,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { roomLabel, type Place } from '../places.js';
 import { floorBottom, floorOf, type FloorSpan, type StageSettings } from './chunks.js';
 import {

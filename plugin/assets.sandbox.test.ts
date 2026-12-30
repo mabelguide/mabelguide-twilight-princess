@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildPlugin } from '@gameslate/sdk/build';
-import { AssetSandbox, InputSet, loadQuickJs, readPluginManifest } from '@gameslate/sdk/host';
+import { buildPlugin } from '@mabelguide/sdk/build';
+import { AssetSandbox, InputSet, loadQuickJs, readPluginManifest } from '@mabelguide/sdk/host';
 import { expect, it } from 'vitest';
 import { fakeDisc, floor, stageFiles } from './twilight-princess/fixtures/fake-stage.js';
 import { GAME_ID } from './twilight-princess/game-id.js';
 
 /* Building the bundle and starting the sandbox ran past vitest's 5 s default under load in
- * gameslate-n64 (2026-12-06): this test gets room for its own work. */
+ * mabelguide-n64 (2026-12-06): this test gets room for its own work. */
 const BUILD_AND_SANDBOX_TIMEOUT_MS = 30_000;
 /*
  * A clock that never moves: this test isn't about the sandbox's time budgets, and on the real
@@ -21,7 +21,7 @@ const stillClock = (): number => 0;
 const disc = fakeDisc(stageFiles('F_SP00', { 0: { tris: floor(0, 0, 3000, 3000) } }));
 
 /* The extractor as the core runs it: bundled, in the asset sandbox, reading the player's files by
- * range (gameslate-timesplitters2's pattern). */
+ * range (mabelguide-timesplitters2's pattern). */
 it(
     'TP-03: lists and builds a map in the sandbox from the disc image',
     async () => {

@@ -80,7 +80,7 @@ SOFTWARE.
 ## zeldaret/tww
 
 https://github.com/zeldaret/tww (CC0 1.0 Universal), the decompilation of The Wind Waker, by way of
-gameslate-gamecube, whose reader this is a copy of:
+mabelguide-gamecube, whose reader this is a copy of:
 
 - `plugin/gamecube/rarc.ts`: the RARC archive layout (`JKRArchive.h`).
 - `plugin/gamecube/bti.ts`: the texture header and formats (`JUTTexture.h`).

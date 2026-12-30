@@ -8,7 +8,7 @@ import {
     unseenNames,
     type Condition,
     type GameState,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { describe, expect, it } from 'vitest';
 import { twilightPrincessPack } from '../pack.js';
 import { TITLE_SCENE } from '../places.js';

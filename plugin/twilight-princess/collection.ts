@@ -7,7 +7,7 @@ import {
     type CollectibleEntry,
     type CollectibleSet,
     type Condition,
-} from '@gameslate/sdk';
+} from '@mabelguide/sdk';
 import { BUG_SPOTS, bugPinId } from './side/bugs.js';
 import { heartEntries } from './side/hearts.js';
 import { poeEntries } from './side/poes.js';

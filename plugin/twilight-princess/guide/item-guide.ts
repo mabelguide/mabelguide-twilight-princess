@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): what each thing does in the game's own functions for it (d_a_alink and its .inc files, d_a_boomerang.cpp, d_menu_ring.cpp, d_save.cpp) */
-import type { Condition, ReferenceEntry, ReferenceSection } from '@gameslate/sdk';
+import type { Condition, ReferenceEntry, ReferenceSection } from '@mabelguide/sdk';
 import { BAG_SLOTS, BOTTLE_SLOTS, bagId, bottleId } from '../items.js';
 
 /*

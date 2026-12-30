@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the shapes the game draws its own maps from (dDrawPath_c, d_map_path.h; dMpath_c::setPointer, d_map_path_dmap.cpp), and which of them its field map leaves out (dMenu_FmapMap_c::isDrawType, d_menu_fmap_map.cpp) */
-import { guard } from '@gameslate/sdk';
+import { guard } from '@mabelguide/sdk';
 import { ChunkFile } from './chunks.js';
 import type { Vec3 } from './kcl.js';
 import type { Point, Triangle } from './raster.js';

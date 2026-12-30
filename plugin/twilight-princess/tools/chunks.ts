@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): the chunk list and its entries (d_stage.h: dStage_fileHeader, stage_actor_data_class, stage_tgsc_data_class, stage_scls_info_class, stage_stag_info_class, dStage_FileList2_dt_c), and a dungeon's floors by height (dMapInfo_n::getFloorParameter, d_map_path_dmap.cpp) */
-import { Bytes, guard } from '@gameslate/sdk';
+import { Bytes, guard } from '@mabelguide/sdk';
 
 /*
  * A stage's or a room's chunk file (`dzs/stage.dzs`, `dzr/room.dzr`): a count, then 12-byte headers

@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): what each field means (d_save.h, d_com_inf_game.h), and that the player is always Link's actor (d_a_alink.cpp) */
-import { guard, type Bytes, type GameState, type Position3D } from '@gameslate/sdk';
+import { guard, type Bytes, type GameState, type Position3D } from '@mabelguide/sdk';
 import { collectionCounts } from './collection.js';
 import { inventoryOf } from './inventory.js';
 import { BAG_SLOTS, bagCount } from './items.js';

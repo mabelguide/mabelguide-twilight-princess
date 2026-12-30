@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): how the game keeps its tears, souls, bugs, warps and clock (d_a_obj_drop.cpp, d_a_e_po.cpp, d_meter_map.cpp, d_kankyo.cpp); and from encounter/aurora (MIT, Copyright (c) 2022 Luke Street), the library Dusklight reads a pad through: what a pad's buttons are taken for (pad.cpp) */
-import type { ReferenceEntry, ReferenceSection } from '@gameslate/sdk';
+import type { ReferenceEntry, ReferenceSection } from '@mabelguide/sdk';
 import { eventSet } from '../save-flags.js';
 import { FIRST_WOLF, TURNS_AT_WILL } from './controls.js';
 

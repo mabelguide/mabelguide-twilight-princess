@@ -1,5 +1,5 @@
 /*! Derived from zeldaret/tp (CC0-1.0): which button does what (d_a_alink.cpp and its .inc files, d_menu_window.cpp, d_menu_ring.cpp, d_meter_map.cpp, d_camera.cpp) */
-import type { Condition, ReferenceRow, ReferenceSection } from '@gameslate/sdk';
+import type { Condition, ReferenceRow, ReferenceSection } from '@mabelguide/sdk';
 import { HIDDEN_SKILLS, type SkillName } from '../collection.js';
 import { EVENTS } from '../items.js';
 import { been, eventSet } from '../save-flags.js';
