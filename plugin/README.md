@@ -4,7 +4,7 @@
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
-| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (unit) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (live route) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
 
 **2 stars: 44%**
 
@@ -133,6 +133,12 @@ as the lists are, and aren't there at all in a game not known to be the original
 
 - The numbers of `builds.ts` are held to the tools' own output by a test, for all three builds.
 - The US disc's table is held to the probe's saved output by a test, and a made-up game gives the same state on the disc as on the port.
+- 2026-12-30, the US disc in RetroArch's Dolphin, headless, this plugin in the app, from two shared saves (`verify/disc-log1.steps`,
+  `verify/disc-log2.steps`): Snowpeak Ruins and Kakariko Village. Place, hearts, rupees, arrows or bombs, and Link's spot and heading on a walk
+  agreed with the game's screen; three hits of an enemy each took their quarter heart. The title, the file select and the TV
+  settings read as the title. In Kakariko the emulator froze after the first walk, with no graphics error in the PC's log;
+  the same core has frozen with another game there, so it is taken for the emulator's.
+- Not seen on the disc: a door between two rooms, a chest opened, Items beside the game's own menus, a run longer than three minutes, Dolphin by itself.
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.

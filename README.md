@@ -29,7 +29,7 @@ date; `yarn gameslate-plugin support plugin --built dist/twilight-princess --wri
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
-| [The Legend of Zelda: Twilight Princess](plugin/README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (unit) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+| [The Legend of Zelda: Twilight Princess](plugin/README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (live route) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
 
 <!-- gameslate:support-table:end -->
 

@@ -1,0 +1,35 @@
+# Twilight Princess (GameCube US), headless profile, three shared saves on its own card.
+# post_gm, spr_bk and goats_2 of zsrtp/tpgz, in quest logs 1 to 3 (spr_bk was saved last, so the cursor starts on it).
+# Written before the run (2026-12-30), followed blind; the shots are read after it.
+wait 50s        # the health warning waits for a button
+Start
+wait 16s        # the logos, then the opening scene
+Start           # to the title
+wait 5s
+shot title
+Start
+wait 10s        # the file select, on the log saved last (2)
+shot file-select
+Stick Up 0.2s   # Quest Log 1
+wait 2s
+A
+wait 3s
+shot chosen
+A               # Start
+wait 6s
+A               # TV Settings: Complete
+wait 6s
+shot tv-done
+A               # in case another settings page follows
+wait 25s
+shot loaded
+wait 4s
+shot stand
+Stick Up 1.2s
+wait 3s
+shot walk-1
+Stick Left 1.2s
+wait 3s
+shot walk-2
+wait 4s
+shot end
