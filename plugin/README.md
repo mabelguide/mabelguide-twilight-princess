@@ -148,7 +148,7 @@ as the lists are, and aren't there at all in a game not known to be the original
   `verify/disc-log2.steps`): Snowpeak Ruins and Kakariko Village. Place, hearts, rupees, arrows or bombs, and Link's spot and heading on a walk
   agreed with the game's screen; three hits of an enemy each took their quarter heart. The title, the file select and the TV
   settings read as the title. In Kakariko the emulator froze after the first walk, with no graphics error in the PC's log;
-  the same core has frozen with another game there, so it is taken for the emulator's.
+  that is the core's own fault, below.
 - Those saves are zsrtp/tpgz's practice files (`res/save_files/hundo/` on GitHub, taken 2026-12-29), put on a memory card
   as they are: `spr_bk.bin` (sha1 `161251be0023b07835205e39178e87c9635fcbb2`) and `post_gm.bin`
   (sha1 `2cedb7c650ff3c097d46bc4c40638d66326cdeb7`).
@@ -158,12 +158,17 @@ as the lists are, and aren't there at all in a game not known to be the original
   map, the place with the name on the screen, and Next with the place in the story. The castle's save is `hc_tower.bin` of
   the same set
   (sha1 `6dc03eded46a5c3362c1b864b733ceba79afb9da` as published), with its start moved to another room of the castle by hand.
-- That core freezes: 11 of 17 runs stopped, seven while booting, three around the title and one in play, with no graphics
-  error in the log and every thread of the emulator waiting where that was looked at. No run was made without the app beside
-  it, so that the app plays no part is likely, not shown.
-- Not seen on the disc: a door between two rooms (`verify/disc-door.steps` is written; its one try froze
-  while booting), the name shown on entering Kakariko, a run longer than three minutes.
+- 2026-12-30, two more (`verify/disc-door.steps`, `verify/disc-name.steps`). In Hyrule Castle Link opened a door and walked
+  through: the room and Link's place changed together as the doorway was passed, with no reading of one room's place in the
+  other, and the Map showed Link in the hall the game's own map marks. A hit there took its heart. In Kakariko the name on
+  the screen, the game's map, the item ring and the Collection screen agreed with the app.
+- That core freezes, and the app plays no part: on the PC's own settings 8 of 8 runs froze with nothing of ours reading the
+  game, between 3 seconds and a minute and a half in, and 2 of 3 with the app. The core's processor thread waits, paused,
+  for a graphics loop that missed its request to stop; libretro/dolphin fixed that on 2026-10-23 (commit `d3ca3028d5`), and
+  the core tried was built in 2024. Wind Waker froze the same way. Held to one processor core, with its CPU thread on the
+  "batch" policy, the emulator ran 9 times without a freeze: five of three minutes without the app, four of about two with it.
+- Not seen on the disc: a run longer than about three minutes.
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.
-- Not seen: the Windows build running, Link as a wolf, a door between two rooms, a randomizer's game, 2.0.3 with this pack, and most places in play.
+- Not seen: the Windows build running, Link as a wolf, a door between two rooms in Dusklight, a randomizer's game, 2.0.3 with this pack, and most places in play.

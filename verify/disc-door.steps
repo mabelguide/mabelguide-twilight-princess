@@ -1,6 +1,5 @@
 # Twilight Princess (GameCube US), headless profile, shared saves on its own card (post_gm, spr_bk and
-# hc_tower of zsrtp/tpgz; the last with its start moved to room 8). Written before the run, to be followed blind.
-# Not yet run to its end: the one try froze while booting (2026-12-30).
+# hc_tower of zsrtp/tpgz; the last with its start moved to room 8). Written before the run, followed blind.
 wait 32s        # the health warning waits for a button
 Start
 wait 16s        # the logos, then the opening scene
@@ -25,7 +24,7 @@ wait 1s
 shot name-3
 wait 8s
 shot start
-Stick Down 0.5s # back to the door Link came in by
+Stick Down 1.0s # to the door Link came in by, 200 behind the start
 wait 1s
 shot at-door
 A
