@@ -63,16 +63,18 @@ const bugRows = (by: (b: Bug, i: 0 | 1) => Condition) =>
         })),
     );
 
-/** In the order they are taught. */
-const SKILLS: ReadonlyArray<readonly [name: string, flag: number]> = [
-    ['Ending Blow', 0x2904],
-    ['Shield Attack', 0x2908],
-    ['Back Slice', 0x2902],
-    ['Helm Splitter', 0x2901],
-    ['Mortal Draw', 0x2a80],
-    ['Jump Strike', 0x2a40],
-    ['Great Spin', 0x2a20],
-];
+/** The story flag of each Hidden Skill, in the order they are taught. */
+export const HIDDEN_SKILLS = {
+    'Ending Blow': 0x2904,
+    'Shield Attack': 0x2908,
+    'Back Slice': 0x2902,
+    'Helm Splitter': 0x2901,
+    'Mortal Draw': 0x2a80,
+    'Jump Strike': 0x2a40,
+    'Great Spin': 0x2a20,
+} as const;
+export type SkillName = keyof typeof HIDDEN_SKILLS;
+const SKILLS = Object.entries(HIDDEN_SKILLS);
 
 /** Who each letter is from, by its number. Two of Ooccoo's are one letter told two ways: which comes
  * depends on whether her son was met, and never both. */

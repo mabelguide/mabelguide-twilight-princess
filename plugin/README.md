@@ -4,11 +4,11 @@
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
-| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (shared saves) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (shared saves) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | ref (5) |
 
-**2 stars: 44%**
+**2.5 stars: 53%**
 
-Map 14 of 32, Items 7 of 9, Missions 6 of 8, Manual 0 of 14, Chat 0 of 3
+Map 14 of 32, Items 7 of 9, Missions 6 of 8, Manual 8 of 14, Chat 0 of 3
 
 <!-- gameslate:game-support:end -->
 
@@ -79,7 +79,16 @@ come in one order, whichever golden wolf is met first, so no row ties a skill to
 
 Checked on 2026-12-29 against 87 shared practice saves, read as files: the pieces ticked fit the hearts' maximum in every
 one, and the Poes ticked are the save's own count in 85. The other two hold one soul more than the Poes beaten. Fused Shadows and Mirror Shards aren't named until the first is
-held. A manual isn't here yet.
+held.
+
+### Manual
+
+Five pages, in our own words: Controls (the GameCube's pad, a set of buttons for each thing Link may be doing, and where
+Dusklight puts them on a PC's pad), Items (what each thing you hold does), Enemies and Bosses (how to beat each), and
+How it works. An enemy's name shows once Link has been in a room that holds it, a boss's once he has walked in on it, and
+a hidden skill once it is learned; a page with nothing to tell yet is left out. The facts are the game's own code's; no
+page has been opened beside the real game yet. There are no pictures of enemies, no list of who is who and no story so
+far. Dusklight's own extra buttons, and keys the player sets there, aren't read.
 
 ### Missions
 

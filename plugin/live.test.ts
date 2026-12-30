@@ -27,6 +27,10 @@ const BUILD_AND_SANDBOX_TIMEOUT_MS = 30_000;
 const stillClock = (): number => 0;
 
 /* The plugin as the core runs it: built, checked and loaded in the core's own sandbox. */
+/** Enemies' names a held-back name may stand in: Poe is on Items' list of souls from the start, as in the game; each of
+ * the others is part of a longer enemy's name (Chu Worm, Ice Keese), which has a wait of its own. */
+const TOLD_ANYWAY = ['Poe', 'Chu', 'Rat', 'Keese', 'Freezard', 'Bulblin', 'Zant'];
+
 it(
     'reads a game being played in the sandbox',
     async () => {
@@ -63,7 +67,7 @@ it(
         for (const pack of plugin.live.packs) expect(checkCatalogue(pack.catalogue)).toEqual([]);
         /* always-drawn text (a chip, a title) names nothing the pack gates with revealWhen: the
          * core's spoiler level would hold the gated thing back and the text would give it away */
-        for (const pack of plugin.live.packs) expect(spoilerProblems(pack.catalogue)).toEqual([]);
+        for (const pack of plugin.live.packs) expect(spoilerProblems(pack.catalogue, { allowedNames: TOLD_ANYWAY })).toEqual([]);
         /* design rule 12: a count toward a whole opens the checklist of what's left */
         for (const pack of plugin.live.packs)
             expect(progressCountProblems(pack.catalogue)).toEqual([]);

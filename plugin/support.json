@@ -40,7 +40,13 @@
     "rupees"
   ],
   "icons": "rom",
-  "reference": [],
+  "reference": [
+    "controls",
+    "item-guide",
+    "enemies",
+    "bosses",
+    "how-it-works"
+  ],
   "features": {
     "map.render": {
       "state": "no"
@@ -215,31 +221,38 @@
       "state": "no"
     },
     "ref.controls": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.controllerPicture": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.onScreen": {
       "state": "no"
     },
     "ref.howToPlay": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.moves": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.moveButtons": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.enemies": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.enemyPictures": {
       "state": "no"
     },
     "ref.enemyWeaknesses": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "ref.enemyFilters": {
       "state": "no"
@@ -254,7 +267,8 @@
       "state": "no"
     },
     "ref.fillsInAsYouPlay": {
-      "state": "no"
+      "state": "yes",
+      "seen": "On a made-up game; not opened on the real one"
     },
     "chat.knowsYourGame": {
       "state": "no"

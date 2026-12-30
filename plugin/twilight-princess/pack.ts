@@ -16,6 +16,7 @@ import {
     SWITCHES_SET,
     VISITED_SET,
 } from './save-flags.js';
+import { manual, reference } from './guide/manual.js';
 import { sideMissions, sideSections } from './side/missions.js';
 import { walkthrough } from './story/walkthrough.js';
 
@@ -40,7 +41,10 @@ export const twilightPrincessPack: GamePack = {
     title: 'The Legend of Zelda: Twilight Princess',
     world: { unitsPerMeter: 100 },
     /* the title screen's dusk: its brown dark, its gold, its amber sky */
-    theme: themeFromSeeds({ base: '#1a1712', accent: '#e0b64a', page: ['#d8c69a', '#9c8860'] }),
+    theme: {
+        ...themeFromSeeds({ base: '#1a1712', accent: '#e0b64a', page: ['#d8c69a', '#9c8860'] }),
+        tabTitles: { reference: 'Manual' },
+    },
     catalogue: {
         items: inventoryItems(),
         counters: [
@@ -82,7 +86,8 @@ export const twilightPrincessPack: GamePack = {
         missionSections: sideSections,
         walkthrough,
         collectibles: collectibles(),
-        reference: [],
+        reference,
+        manual,
         chips: [],
         pinRules: pinRules(),
         pinCategories: CATEGORY_LIST,
