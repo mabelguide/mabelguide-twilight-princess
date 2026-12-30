@@ -74,11 +74,13 @@ Read before you write the plugin's tests.
   dumps likewise writes out the save's offsets, not the pack's constants. And a mutant that
   dies on an import or type error proved nothing: read which assertion failed
   (gameslate-n64#3, 2026-12-23).
-- **Run the disc-gated tests before committing a change to what they cover,** pins and labels
+- **Run the disc-gated tests by hand before committing a change to what they cover,** pins and labels
   above all, and before a release. `yarn run check` skips them, and a check on the gaming PC
-  (`--remote`) has no discs or downloaded files: three had failed unrun from 0.8.20 to 0.8.25, and
-  a Legend of Mana commit went in with one failing (2026-12-24). A `.githooks/pre-push` can run
-  them, as gameslate-idtech1's does.
+  (`--remote`) has no discs or downloaded files: three had failed unrun from 0.8.20 to 0.8.25,
+  a Legend of Mana commit went in with one failing (2026-12-24), and ten Next marks failed one for days (2026-12-28).
+  A `.githooks/pre-push` can run them, as gameslate-idtech1's does. Every variable a test skips without is named in
+  `.env.local.example` (`env-example.test.ts` holds it), so the "skipped" count can be brought to 0: gameslate-shipofharkinian's archive runs also need
+  `SOH_SOURCE` and `TWOSHIP_SOURCE`.
 - **A fallback in an extractor is listed by the disc test, and the list is empty.** Eleven of The Wind
   Waker's Next pins stood in the middle of their island because the real spot was looked for under a
   wrong name, and every hand-made test passed: the made-up disc uses the names the code does (2026-12-27).
@@ -276,8 +278,6 @@ Read before you write the plugin's tests.
   file; every place is in one file, so it said none, and 191 of Ocarina's 495 were shared (2026-12-27).
 - **A new link from one page to another is tapped on a real save, from several places.** A list that starts on
   the player's own area hid the enemy a chip pointed to, and every unit test had passed (2026-12-27).
-- **A step's mark is where its text sends the player first.** Read each step's first place against its mark:
-  Castlevania's second Clock Room was marked on the save room named three sentences later (2026-12-27).
 - **No mark a row's "Show on map" opens is one the same state ticks as done,** and the row's words say what is
   there. A fountain's button opened a finished Owl Statue the row never mentioned (2026-12-27).
 - **A row's words name what its button shows, or describe it.** Test it: a word of the pin's name stands in the
@@ -332,8 +332,6 @@ Read before you write the plugin's tests.
   carries every set a real game sends, and every mapped room gives a state with the shipped groups.
 - **A made-up late save sets the scenes seen as well as the items,** or the walkthrough stops at an earlier step: Ocarina's last chapter
   needs the "Light Arrows scene seen" flag. Check which step is Next before judging its screens (2026-12-28).
-- **Run the tests that need your own discs or archives before each release.** The remote check skips them: ten Next
-  marks named after an enemy had been failing one for days, seen by nobody (2026-12-28).
 - **Run the spoiler test before writing all the steps' text.** A person's or an item's name inside a chapter's
   or a place's title hides that title.
 - **"Everything is read before anything is changed" needs one good input and one bad one in the same test.** With
@@ -341,6 +339,89 @@ Read before you write the plugin's tests.
 - **A fixture named after a moment holds what the game has at that moment,** and a test of a value that wobbles
   uses numbers of its own, not ones read in a run (2026-12-29).
 - **`toMatchObject({ flags: {} })` passes for any flags.** "Nothing is claimed on the title screen" needs `toEqual`.
-- **Walk the whole walkthrough step by step in a test,** once doing everything and once skipping all that can be
-  missed: it found seven places where Silent Hill's Next stuck or went back (2026-12-29).
+- **Walk the whole walkthrough step by step in a test,** once doing everything and once for each step that can be missed, from there on: seven places where Silent Hill's Next stuck or went back (2026-12-29).
+  Play each `orDone` too, and end every chapter on a step the story can't go on without: one ending on a relic nobody needs holds Next there
+  for good (Castlevania, four chapters, 2026-12-30).
+- **Walk it by the game's own scripts too:** doors, keys, what shuts and opens, what is given, with later steps' marks held back. It found a step
+  whose mark only the other story sets, so a player would have been stuck (Resident Evil 2, 2026-12-30). Say in its header what it can't see.
+- **To say a scene ends a step, follow what starts the scene,** not only the tests inside it: the test for the story may stand round the call
+  (Resident Evil 2, 2026-12-30).
+- **A second mark that ends a step is checked in every story that has the step, and for who sets it.** One was a herb's in the other story, and one
+  was a medal the partner finds and throws away: the step ticked before the player had anything (Resident Evil 2, 2026-12-30).
 - **A game not registered yet is outside the tests that loop over the games:** run their checks on it by name.
+- **Hold a load budget by counting work** (tables built, rows parsed), not by the clock: a new game in a plugin loads
+  with all the others, and the timed test passed until the machine was busy (Silent Hill, 2026-12-29). What costs most is
+  asking which steps name a thing: one shared search of the texts for every game, and each condition made once
+  (gameslate-ps1's LOAD-01 to 03, 2026-12-30).
+- **A table from an id to a name or picture needs a test that one row off fails** (Legend of Mana, Xenogears, 2026-12-29):
+  "all different" and "looks like a name" both pass with every row moved by one.
+- **When the game's words aren't in memory as text, read them off the run's screenshots:** one picture a letter and one
+  letter a picture, over all the messages together.
+- **A made-up game in a test never takes its behaviour from the table the code reads** (Metroid Prime, 2026-12-29): it can't
+  show that table wrong. Give it a list of its own, read off the disc: what raises and what drops each flag.
+- **A tip's words and its Needs say one fact twice, so test one against the other** (Metroid Prime, 2026-12-29): a list of
+  phrases ("charged beam", "white door") with the item each takes, held against every place, found eight that listed too little.
+- **Every step of the walkthrough has a place on the Map or a reason written in a test's list.** Late in Metroid Prime, Next
+  said "Find the way down" and nothing on the Map showed where.
+- **A rule that removes marks needs a test listing what it removed,** each with why: Legend of Mana lost four real doors
+  to a rule whose test only looked at what was left (gameslate-ps1 LOM-27, 2026-12-29).
+- **`describe.runIf(false)` still runs its body.** Open a disc or a run inside the tests, or CI fails where there is none (2026-12-29).
+- **What was read off a run's screen by eye goes in a file beside its snapshot,** and the test holds the state to it. Let it say which steps
+  the picture shows done and still to do, so one run proves a step ticks (Resident Evil 2, 2026-12-29).
+- **One evaluation context per state:** it keeps its answers, so a shared one gave every later state the first one's (2026-12-29).
+- **A speedrunner's practice save skips flags no player skips:** use it to hold counts and order, never to say a step can't
+  be missed (2026-12-29).
+- **Run the overlap tool after each file of text, not at the end:** 48 shared runs in one go took a second pass (2026-12-29).
+- **Search every source for a tip's facts before calling it held by one:** two of ours said one only because the key words differed.
+- **A Windows build id is the raw bytes, not the GUID as printed:** its first three fields are the other way round.
+  Read it with the core's own parser on the real exe; a test that only strips the dashes proves nothing (Twilight Princess, 2026-12-29).
+- **A search cut short by `head` can't say "nothing clears it":** count the matches first, then read them all (2026-12-29).
+- **A game kept out of the lists has never been through the build.** Copy the plugin to a scratch folder, list the game there, and build,
+  validate and open it in the core's demo daemon. Resident Evil 2's code was refused for its spread calls after eight commits, and it had no
+  registry entry; a test now runs the build's own checks over the game's folder (2026-12-29).
+- **The gaming PC's check has no `node_modules` folder:** a test that needs a file of the sdk asks `createRequire(...).resolve` for it (2026-12-29).
+- **A mutation that passes may not have been made:** nine did, run from the wrong folder. Have the script stop when its text isn't found (2026-12-29).
+- **A last step the save has no mark for needs a `done` that can't hold while its story is played,** where detours come after it in the list: with no
+  `done` at all, Next loses it once a detour is done (Resident Evil 2, 2026-12-29).
+- **Tally keys against locks over recorded saves:** keys taken less doors opened must be the game's own count. It found a door
+  listed twice and a kind of key left out, which every other test had passed (A Link to the Past, 2026-12-29).
+- **Run the steps over a whole recorded game:** what is next may only move on, and must be the last step at the end.
+- **Run `yarn support` before a remote check:** the README's Limitations labels and order fail only there. After taking main
+  in, typecheck and lint here first too.
+- **A saved state goes on playing:** one left beside an enemy read 0 hearts a minute later, and was right. Take the game's
+  screen and the app's in the same seconds before calling a value wrong.
+- **A test save isn't done until the game itself has loaded it,** and the load list has been looked at as the player sees it: Chrono
+  Trigger refused one that every reader of ours took, and Final Fantasy VII's stood under empty rows (2026-12-29).
+- **Real saves find what built states hide.** Load a few beside the app and read every tab: a chapter's last step rested on the *next*
+  chapter's start, so Next sent a player back for a sword they carried. A step is done when its own work ends (2026-12-29).
+- **Check a recording for its player's own memory writes before calling a count wrong:** a key given by a debugging command made
+  one dungeon's doors one too many (A Link to the Past, 2026-12-29).
+- **Find the scene that sets each story number before a step is done at one.** A chapter's first number as a save's title gives it isn't the end of
+  the job before it: Chrono Trigger's sword step stayed until Magus's Castle, two scenes after the sword was handed over (2026-12-29). Look for every
+  order that can write the word, not only the usual one, and past where a script's lengths are lost. Read what the setter asks for first, not only
+  the room it is in: some numbers are set only once the next job is done too, so a step ending there keeps the player at a finished job
+  (Final Fantasy VII, Xenogears, 2026-12-30).
+- **Two jobs in one step hide the second.** One step ran over five trips between three eras. When a story number changes in the middle of a
+  step and sends the player elsewhere, it is two steps.
+- **"Next never goes back" passes on wrong numbers.** The app takes the furthest step done, so a step that ticks late swallows the next one's turn
+  instead. Sweep every story number and also assert that each step gets its turn as Next, against a table of which step each number is in.
+- **An exit is read from where the player stands.** Sweep every exit for one named after its own place ("To North Corel", in North Corel: 420 of
+  1,036) and for two in one place with the same words.
+- **Read a disc's path with `node --env-file=.env.local`, never by sourcing the file in a shell:** a path with a space in it is run as a command, and
+  the error prints it (2026-12-29). No disc's copy lives in `/tmp`, which a restart empties: every worktree's variable then named nothing, and the
+  disc tests had to wait for new copies (2026-12-30). Keep it in `~/.local/share/gameslate-dev/discs/<game>/`.
+- **A memory is played in the real place's own rooms.** A place's number there says when it may be spoken of, not when the way to it opens: Nibelheim
+  stood on the World Map as the player left Midgar. Hold every name on a map to the first step that sends the player there, and one the story never
+  sends to is named only once this device has seen it (Final Fantasy VII, 2026-12-30).
+- **A step ends by what the next scene's script asks for, not by the item.** A shop sold the same Jerky the Chef gives, and the bridge asks for the
+  Chef's own mark: holding the item sent the player on for nothing. A story number set before a fight isn't the fight won either; look for the mark
+  the script sets after it (Chrono Trigger, 2026-12-30).
+- **An id made only for a step's needs is worded to be true in every state that ticks it,** for it can show in Items or
+  a list. Test how many ids one pickup adds: two for one thing is a count the player sees (2026-12-30).
+- **A prize is where it is handed over, not where it is won.** The tent only marks the Clone as won, and another room gives it: two steps, two places.
+  Search every script for what sets the mark and what gives the item (Chrono Trigger, 2026-12-30).
+- **The place Next marks is where its text sends the player first.** Sweep it at every story number: a step that began "call on Tata in Porre"
+  marked the woods after it, where the chest can't be opened yet (Chrono Trigger, 2026-12-30). Castlevania's second Clock Room was marked on
+  the save room named three sentences later.
+- **A mark on an object is checked against what the object does.** Found on the disc isn't right: The Wind Waker's barrier has its spot in the
+  middle of its ring, under the castle, and is cut from the edge. Hold a pin to the doors and floors round it (2026-12-30).

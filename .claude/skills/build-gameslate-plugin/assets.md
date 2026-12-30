@@ -414,7 +414,8 @@ bundles; a package without a licence file fails the build) and copies the repo's
   2026-12-23). A timed log piped through `sed` needs `sed -u`, or its lines come late with wrong times.
 - **Check which ROM or region the player's PC has against what the asset step accepts.** Perfect
   Dark 0.5.9 took only the US ROM, and the PC has the European one (2026-12-23).
-- **Log the byte ranges the extractor reads from a big disc once, and replay them locally** (72 MB of
+- **Count the reads of each file before the first real sandbox run,** where every read costs far more than in Node. Log the
+  byte ranges read from a big disc once, and replay them locally (72 MB of
   7.8 GB, 2026-12-23). `extract-assets` saying "No plugin builds assets" can be the sandbox's time
   budget on a loaded machine: `DEBUG='gameslate:*'` shows the real reason.
 - **Whether maps need a rebuild:** compare the released `assets.js` with the pinned one. Any text
@@ -433,3 +434,5 @@ bundles; a package without a licence file fails the build) and copies the repo's
 - **Look at every icon the build makes, on one sheet, beside its name.** Chrono Trigger's "star", "katana" and "item"
   icons were a "#", a ")" and a "x" of the menu's font: the cells were guessed, and the tests checked only that
   each had pixels (gameslate-ps1, 2026-12-29).
+- **Cut a thing's picture out of the game's screen:** its frame and plain background make a frame in a frame in the Inventory. Test that nearly all
+  of the edge is clear for every picture: one of 96 had its frame a dot further in (Resident Evil 2, 2026-12-29).
