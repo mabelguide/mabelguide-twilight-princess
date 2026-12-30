@@ -4,7 +4,7 @@
 
 | Game | Builds | Map & Layers | Camera | Live on Map | Pins & Wayfind | Inventory & Missions | Ref & AI |
 |---|---|---|---|---|---|---|---|
-| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (live route) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
+| [Twilight Princess](README.md) | `aad0366a…` (live route), `a1329429…` (live route), `89decd93…` (unit), `GZ2E01.00` (shared saves) | 2D surfaces · multi-floor | pan/zoom | player (heading+room) | exits, items, objectives, POIs, auto-hide, notes | items (full)+gear+game icons; missions (main+side+collectibles) | — |
 
 **2 stars: 44%**
 
@@ -20,11 +20,12 @@ known by the id in its program, and its addresses come from its own symbol table
 checked against its own debug file only. Any other release is refused, never guessed at.
 How a new release is taken in: `docs/dusklight-releases.md`.
 
-The US GameCube disc is read in an emulator (Dolphin, or its core in RetroArch), known by its id and its
-whole image's
+The US GameCube disc is read in RetroArch's Dolphin core, known by its id and its whole image's
 sha1 `d7b6e448de115bd2876d51262d300a1348122949`, from `gameslate drive sha1` on the PC, 2026-12-30:
 a compressed or patched copy isn't read. Its addresses are the decompilation's symbol file's,
-for the very program on that disc, and its fields are where the console's own compiler target puts them
+for the very program on that disc: the disc's own `main.dol`, taken out by its header (offset at 0x420, length from its sections)
+and hashed with Python's `hashlib` on 2026-12-30, is `4997d93b9692620c40e90374a0f1dbf0e4889395`, the sha1 zeldaret/tp's
+`config/GZ2E01/build.sha1` gives its `framework.dol` (commit `36575911`). Its fields are where the console's own compiler target puts them
 (`tools/probes/tp-probe.mjs`, `plugin/twilight-princess/gamecube/builds.ts`). Everything past that is shared with the port.
 
 The maps are built from the player's own US GameCube disc image (a plain `.iso`, the one Dusklight plays
@@ -128,17 +129,21 @@ as the lists are, and aren't there at all in a game not known to be the original
 - **Can be wrong:** Poe Souls, for whoever gets two souls of one Poe by a trick: the count is one over the rows ticked.
 - **Can be wrong:** Link below a room's lowest floor in a dungeon (at the bottom of a pit) may show on its highest.
 - **Not supported:** the Wii game, discs other than the US GameCube one (to play or for the maps), and any Dusklight release not listed above.
+- **Not supported:** the disc in Dolphin by itself: the app reads the console's memory from RetroArch's Dolphin core only.
 
 ## Verification
 
-- The numbers of `builds.ts` are held to the tools' own output by a test, for all three builds.
+- The numbers of `dusklight/builds.ts` are held to the tools' own output by a test, for each of the port's three builds.
 - The US disc's table is held to the probe's saved output by a test, and a made-up game gives the same state on the disc as on the port.
 - 2026-12-30, the US disc in RetroArch's Dolphin, headless, this plugin in the app, from two shared saves (`verify/disc-log1.steps`,
   `verify/disc-log2.steps`): Snowpeak Ruins and Kakariko Village. Place, hearts, rupees, arrows or bombs, and Link's spot and heading on a walk
   agreed with the game's screen; three hits of an enemy each took their quarter heart. The title, the file select and the TV
   settings read as the title. In Kakariko the emulator froze after the first walk, with no graphics error in the PC's log;
   the same core has frozen with another game there, so it is taken for the emulator's.
-- Not seen on the disc: a door between two rooms, a chest opened, Items beside the game's own menus, a run longer than three minutes, Dolphin by itself.
+- Those saves are zsrtp/tpgz's practice files (`res/save_files/hundo/` on GitHub, taken 2026-12-29), put on a memory card
+  as they are: `spr_bk.bin` (sha1 `161251be0023b07835205e39178e87c9635fcbb2`) and `post_gm.bin`
+  (sha1 `2cedb7c650ff3c097d46bc4c40638d66326cdeb7`).
+- Not seen on the disc: a door between two rooms, a chest opened, Items beside the game's own menus, a run longer than three minutes.
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.

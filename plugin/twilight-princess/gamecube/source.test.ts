@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { FakeDusklight, LINUX_204, PLAYING, type FakeState } from '../dusklight/fake-game.fixtures.js';
+import { FakeDusklight, LINUX_204, PLAYING } from '../dusklight/fake-game.fixtures.js';
 import { dusklightSource } from '../dusklight/source.js';
+import { PLAY, type FakePlay } from '../game-bytes.fixtures.js';
+import { SAVE } from '../save-block.js';
 import { FakeGameCube } from './fake-game.fixtures.js';
 import { gamecubeSource } from './source.js';
 
 const poll = (game: FakeGameCube) => gamecubeSource.createSession(game.memory)?.poll();
-const phase = (change: Partial<FakeState>) => {
-    const state = poll(new FakeGameCube({ ...PLAYING, ...change }));
+const phase = (change: Partial<FakePlay>) => {
+    const state = poll(new FakeGameCube({ ...PLAY, ...change }));
     expect(state).not.toBeNull();
     return state?.phase;
 };
@@ -22,16 +24,32 @@ describe('TP-26: reading the US disc in an emulator', () => {
         });
     });
 
-    it('gives the very state the PC port gives for the same game', () => {
-        const state = { ...PLAYING, current: [3, 40] };
-        const ported = dusklightSource.createSession(new FakeDusklight(LINUX_204, state).memory)?.poll();
-        const { provenance: _, ...rest } = ported!;
-        expect(poll(new FakeGameCube(state))).toMatchObject(rest);
-        expect(rest.flagSets?.chests).not.toEqual([]);
+    /* every byte past the hearts and rupees set, each unlike its neighbours, so a field read from
+     * elsewhere on one of the two shows */
+    const busy = (from: number) => (view: DataView): void => {
+        for (let i = from; i < view.byteLength; i++) view.setUint8(i, (i * 37 + (i >> 8) * 11 + 5) & 0xff);
+    };
+    const chestsOf = (play: FakePlay) => poll(new FakeGameCube(play))?.flagSets?.chests;
+
+    it.each<[string, Partial<FakePlay>]>([
+        ['chests of one word, of other stages too', { current: [3, 5, 40], saved: [[2, 7], [2, 9]] }],
+        ['a save with something everywhere', { fillSave: busy(SAVE.maxOil), fillStage: busy(0) }],
+    ])('gives the very state the PC port gives for the same game: %s', (_, change) => {
+        const ported = dusklightSource.createSession(new FakeDusklight(LINUX_204, { ...PLAYING, ...change }).memory)?.poll();
+        const here = poll(new FakeGameCube({ ...PLAY, ...change }));
+        const { provenance: _p, ...rest } = ported!;
+        const { provenance: _h, ...mine } = here!;
+        expect({ ...mine, capturedAt: 0 }).toEqual({ ...rest, capturedAt: 0 });
+        expect(chestsOf({ ...PLAY, ...change })).not.toEqual(chestsOf(PLAY));
+    });
+
+    it('keeps every chest of a word', () => {
+        const bits = (chestsOf({ ...PLAY, current: [3, 5, 40] }) ?? []).filter(b => b !== 0);
+        expect(bits).toEqual([(1 << 3) | (1 << 5), 1 << 0]);
     });
 
     it('never reads another disc', () => {
-        const game = new FakeGameCube(PLAYING, 'GZ2P01.00');
+        const game = new FakeGameCube(PLAY, 'GZ2P01.00');
         expect(gamecubeSource.createSession(game.memory)).toBeNull();
         expect(game.reads).toEqual([]);
     });
@@ -60,8 +78,8 @@ describe('TP-26: reading the US disc in an emulator', () => {
     });
 
     it('is not play on the title, at power-on, or while a stage loads', () => {
-        expect(phase({ stage: 'F_SP102', layer: 10, stayRoom: 0, link: { ...PLAYING.link!, room: 0 } })).toBe('title');
-        expect(phase({ stage: 'F_SP102', layer: 0, stayRoom: 0, link: { ...PLAYING.link!, room: 0 } })).toBe('in_stage');
+        expect(phase({ stage: 'F_SP102', layer: 10, stayRoom: 0, link: { ...PLAY.link!, room: 0 } })).toBe('title');
+        expect(phase({ stage: 'F_SP102', layer: 0, stayRoom: 0, link: { ...PLAY.link!, room: 0 } })).toBe('in_stage');
         expect(phase({ stage: '', link: null })).toBe('loading');
         expect(phase({ link: null })).toBe('loading');
         expect(phase({ stayRoom: 5 })).toBe('loading');

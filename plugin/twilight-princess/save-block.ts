@@ -3,8 +3,8 @@
 /*
  * The saved file as the game holds it in memory, `dSv_save_c`. Its numbers are big-endian on every
  * build, the PC port's too (it keeps the console's save as it was), so this layout is shared by
- * whatever reads the game. Where the block starts is each build's own (dusklight/builds.ts).
- * The offsets are from the block's start; dusklight/builds.test.ts holds them to the probe.
+ * whatever reads the game. Where the block starts is each build's own (dusklight/builds.ts,
+ * gamecube/builds.ts). The offsets are from the block's start; both folders' builds.test.ts hold them.
  */
 
 export const SAVE_BYTES = 0x958;

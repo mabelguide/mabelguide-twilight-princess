@@ -13,6 +13,7 @@ SIZE(dSv_memory_c)
 SIZE(dSv_memory2_c)
 SIZE(dSv_event_c)
 SIZE(fopAc_ac_c)
+SIZE(dStage_startStage_c)
 typedef dComIfG_inf_c Game;
 OFF(save, Game, info.mSavedata)
 OFF(stageBits, Game, info.mMemory)

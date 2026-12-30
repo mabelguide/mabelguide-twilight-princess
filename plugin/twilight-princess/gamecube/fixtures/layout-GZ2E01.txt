@@ -5,6 +5,7 @@ size dSv_memory_c 0x20
 size dSv_memory2_c 0x8
 size dSv_event_c 0x100
 size fopAc_ac_c 0x568
+size dStage_startStage_c 0xe
 off save 0x0
 off stageBits 0x958
 off saveTable 0x978

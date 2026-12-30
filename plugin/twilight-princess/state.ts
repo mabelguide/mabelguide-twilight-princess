@@ -9,8 +9,8 @@ import { CHESTS_SET, chestFlags, DUNGEON_SET, dungeonFlags, DUNGEONS_SET, saveFl
 
 /*
  * What a source read of the game, in one consistent sample, and the state it is. Nothing here knows
- * which build or machine it came from: the PC port's source fills it today (dusklight/source.ts), an
- * emulator's can later.
+ * which build or machine it came from: the PC port's source fills it (dusklight/source.ts), or the
+ * disc's in an emulator (gamecube/source.ts).
  */
 
 export interface LinkActor {

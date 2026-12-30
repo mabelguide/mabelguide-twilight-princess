@@ -1,7 +1,7 @@
 import { Bytes } from '@gameslate/sdk';
 import type { GameMemory } from '@gameslate/sdk/plugin';
-import { SAVE, SAVE_BYTES, STAGE_BITS, STAGE_BITS_BYTES } from '../save-block.js';
-import { LINK_PROCESS } from '../state.js';
+import { PLAY, putSave, putStageBits, putStartStage, putText, type FakePlay } from '../game-bytes.fixtures.js';
+import { SAVE_BYTES, STAGE_BITS_BYTES } from '../save-block.js';
 import { START_STAGE } from '../sample.js';
 import { DUSKLIGHT_BUILDS } from './builds.js';
 
@@ -10,38 +10,12 @@ import { DUSKLIGHT_BUILDS } from './builds.js';
 export const LINUX_204 = 'aad0366a4f5b2e630730914b1a348b73fa589ea2';
 export const WINDOWS_204 = '89decd93e862844eb28a88d4f33c56a3';
 
-export interface FakeState {
-    stage: string;
-    layer: number;
-    stayRoom: number;
-    saveTable: number;
+export interface FakeState extends FakePlay {
+    /** the port's own game mode, which no console game has */
     mode: string;
-    link: { name: number; x: number; y: number; z: number; angleY: number; room: number } | null;
-    life: number;
-    maxLife: number;
-    rupees: number;
-    /** [table, chest number] written in the save, and numbers in the stage's own copy */
-    saved: Array<[number, number]>;
-    current: number[];
-    /** anything else of the save, and of the stage's own copy */
-    fillSave?: (save: DataView) => void;
-    fillStage?: (stage: DataView) => void;
 }
 
-/** Room 4 of a stage, facing +x, 2¾ of 3 hearts and 12 rupees. */
-export const PLAYING: FakeState = {
-    stage: 'D_MN05',
-    layer: -1,
-    stayRoom: 4,
-    saveTable: 16,
-    mode: 'vanilla',
-    link: { name: LINK_PROCESS, x: 100, y: 20, z: -300, angleY: 0x4000, room: 4 },
-    life: 11,
-    maxLife: 17,
-    rupees: 12,
-    saved: [],
-    current: [],
-};
+export const PLAYING: FakeState = { ...PLAY, mode: 'vanilla' };
 
 const BASE = 0x5500_0000_0000n;
 const ACTOR = 0x7f00_0000_1000n;
@@ -74,30 +48,10 @@ export class FakeDusklight {
             this.regions.set(at, region);
         };
         const info = BASE + BigInt(g.gameInfo);
-        const text = (view: DataView, at: number, s: string): void =>
-            [...s].forEach((c, k) => view.setUint8(at + k, c.charCodeAt(0)));
-        const opened = (view: DataView, at: number, no: number): void => {
-            const word = at + STAGE_BITS.tbox + (no >> 5) * 4;
-            view.setUint32(word, (view.getUint32(word) | (1 << (no & 31))) >>> 0);
-        };
-        put(info + BigInt(i.save), SAVE_BYTES, v => {
-            v.setUint16(SAVE.maxLife, state.maxLife);
-            v.setUint16(SAVE.life, state.life);
-            v.setUint16(SAVE.rupee, state.rupees);
-            for (const [t, no] of state.saved) opened(v, SAVE.stageBits + t * STAGE_BITS_BYTES, no);
-            /* nothing carried */
-            for (let slot = 0; slot < 24; slot++) v.setUint8(SAVE.slots + slot, 0xff);
-            state.fillSave?.(v);
-        });
-        put(info + BigInt(i.stageBits), STAGE_BITS_BYTES, v => {
-            state.current.forEach(no => opened(v, 0, no));
-            state.fillStage?.(v);
-        });
+        put(info + BigInt(i.save), SAVE_BYTES, v => putSave(v, state));
+        put(info + BigInt(i.stageBits), STAGE_BITS_BYTES, v => putStageBits(v, state));
         put(info + BigInt(i.saveTable), 1, v => v.setInt8(0, state.saveTable));
-        put(info + BigInt(i.startStage), START_STAGE.bytes, v => {
-            text(v, START_STAGE.name, state.stage);
-            v.setInt8(START_STAGE.layer, state.layer);
-        });
+        put(info + BigInt(i.startStage), START_STAGE.bytes, v => putStartStage(v, state));
         put(info + BigInt(i.player), 8, v => v.setBigUint64(0, state.link ? ACTOR : 0n, true));
         put(BASE + BigInt(g.stayRoom), 1, v => v.setInt8(0, state.stayRoom));
         put(BASE + BigInt(g.frames), 4, () => undefined);
@@ -115,15 +69,15 @@ export class FakeDusklight {
             if (build.strings === 'msvc') {
                 v.setBigUint64(0x10, BigInt(mode.length), true);
                 v.setBigUint64(0x18, isShort ? 15n : 31n, true);
-                if (isShort) text(v, 0, mode);
+                if (isShort) putText(v, 0, mode);
                 else v.setBigUint64(0, HEAP, true);
             } else {
                 v.setBigUint64(0x08, BigInt(mode.length), true);
                 v.setBigUint64(0, isShort ? at + 0x10n : HEAP, true);
-                if (isShort) text(v, 0x10, mode);
+                if (isShort) putText(v, 0x10, mode);
             }
         });
-        put(HEAP, 256, v => text(v, 0, mode));
+        put(HEAP, 256, v => putText(v, 0, mode));
         this.memory = {
             buildId,
             commandLine: [],

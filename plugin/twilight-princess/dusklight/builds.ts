@@ -38,7 +38,7 @@ export interface DusklightBuild {
     readonly globals: {
         readonly gameInfo: number;
         readonly stayRoom: number;
-        /** a frame counter, the same before and after a whole read */
+        /** counted up as each frame's logic ends (sample.ts) */
         readonly frames: number;
         /** the game mode's id, a std::string: `vanilla`, or a mod's own */
         readonly gameMode: number;

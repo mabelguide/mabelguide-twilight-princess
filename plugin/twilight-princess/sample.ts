@@ -15,7 +15,12 @@ export function stageName(bytes: Bytes): string {
     return bytes.toString('latin1', START_STAGE.name, end < 0 || end > most ? most : end);
 }
 
-/** One sample with no frame passing under it, or null when none could be had. */
+/**
+ * One sample with no frame ending under it, or null when none could be had. The game counts a frame
+ * once its logic is done (fpcM_Management, then cCt_Counter: f_ap_game.cpp), so a read inside one
+ * frame's logic passes: a new room can come with where Link stood before it for one sample, which
+ * stateOf takes for loading, and the next is whole.
+ */
 export function sampleGame(frames: () => number | null, readOnce: () => RawGame | null): RawGame | null {
     /* 'failed', not null, which would stop the retries: an actor freed under the read is gone
      * with its frame, and the next try is whole */

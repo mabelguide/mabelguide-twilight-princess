@@ -38,6 +38,8 @@ describe('TP-26: what the US disc keeps where', () => {
         expect(fields).toEqual(fieldsAt('actor.', fields));
         expect(bytes).toBeGreaterThanOrEqual(Math.max(...Object.values(fields)) + 2);
         expect(START_STAGE).toMatchObject({ name: at('off startStage.name'), layer: at('off startStage.layer') });
+        expect(START_STAGE.bytes).toBe(START_STAGE.layer + 1);
+        expect(START_STAGE.bytes).toBeLessThanOrEqual(at('size dStage_startStage_c'));
         expect(LINK_PROCESS).toBe(at('const ALINK'));
     });
 

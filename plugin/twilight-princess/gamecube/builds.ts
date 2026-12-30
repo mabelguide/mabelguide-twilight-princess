@@ -13,7 +13,8 @@ export const US_DISC = 'GZ2E01.00';
 export const GLOBALS = {
     gameInfo: 0x804061c0,
     stayRoom: 0x80450d64,
-    /** u32, a frame counter, the same before and after a whole read */
+    /** u32, counted up as each frame's logic ends: the same before and after a read no frame ended
+     * under, which may still be inside one (sample.ts) */
     frames: 0x80430cd8,
 } as const;
 
