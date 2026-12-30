@@ -87,19 +87,15 @@ export const SKY_CHAPTERS: readonly StoryChapter[] = [
                 goal: { in: 'Hidden Village', label: 'Impaz', at: { thing: 'impal', room: 0, layer: '0' } },
             },
             {
+                /* Can be walked past: Impaz comes home once Link has the charm and has left the village, and asks only
+                 * for that (0x2280) and the rod in hand before the book, in her talk on the disc too; never for this. */
+                isOptional: true,
                 id: 'ilia-remembers',
                 title: 'Bring Ilia the charm',
                 text: 'Show it to Ilia in the sanctuary, and everything comes back. The Horse Call is yours now: your horse comes to it on any open ground.',
                 done: [got(ITEM.horseCall), event(0x2320)],
                 goal: { in: "Renado's Sanctuary", label: 'Ilia', at: { thing: 'Yelia', room: 0, layer: '2' } },
             },
-        ],
-    },
-    {
-        id: 'to-the-sky',
-        title: 'A way into the sky',
-        place: "Renado's Sanctuary, basement",
-        steps: [
             {
                 id: 'sky-book',
                 title: 'Show Impaz the rod',
@@ -108,6 +104,13 @@ export const SKY_CHAPTERS: readonly StoryChapter[] = [
                 needs: ['dominion-rod'],
                 goal: { in: "Impaz's House", label: 'Impaz', at: { thing: 'impal', room: 0 } },
             },
+        ],
+    },
+    {
+        id: 'to-the-sky',
+        title: 'A way into the sky',
+        place: "Renado's Sanctuary, basement",
+        steps: [
             {
                 id: 'book-to-shad',
                 title: 'Show Shad the book',

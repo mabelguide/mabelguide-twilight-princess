@@ -25,15 +25,15 @@ export interface Heart extends SideRow {
     /** its byte of the six, and its bit */
     readonly bit: readonly [byte: number, bit: number];
     readonly at: HeartSpot;
-    /** the chapter it can first be won in, where its place is seen before */
-    readonly opens?: string;
+    /** the chapter it can first be won in, or the moment, where its place is seen before */
+    readonly opens?: string | Condition;
 }
 
 const FIRST_BYTE = 0xf0;
 export const heartGot = ({ bit: [byte, bit] }: Heart): Condition => eventSet(((FIRST_BYTE - byte) << 8) | (1 << bit));
 
 export const isHeartOpen = ({ opens }: Heart): Condition | undefined =>
-    opens === undefined ? undefined : chapterReached(opens);
+    typeof opens === 'string' ? chapterReached(opens) : opens;
 
 export const heartPinId = ({ id, at }: Heart): string =>
     'chest' in at ? `chest_${at.chest[0]}_${at.chest[1]}` : `heart_${id}`;
@@ -292,7 +292,8 @@ export const HEARTS: readonly Heart[] = [
         at: { chest: [7, 1] },
     },
     {
-        id: 'twenty-cats', name: 'Twenty cats', bit: [3, 7], in: 'Hidden Village', opens: 'to-the-sky',
+        /* the village changes, and its big Cucco asks, once this is set (d_com_inf_game.cpp) */
+        id: 'twenty-cats', name: 'Twenty cats', bit: [3, 7], in: 'Hidden Village', opens: eventSet(0x2320),
         where: 'With Ilia’s memory restored, the big Cucco starts a cat hunt for a wolf. Find all 20, up on roofs and behind windows too, then dig at the spot you hear of.',
         needs: ['shadow-crystal'], also: ['Ilia’s memory back'],
         at: { loose: [3, 11] },

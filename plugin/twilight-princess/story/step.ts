@@ -53,6 +53,8 @@ export interface StoryStep {
     readonly place?: string;
     /** can be done before the steps above it, so it says nothing of them */
     readonly isLoose?: true;
+    /** the story goes on without it: ticked by its own moment alone, and never a chapter's last step */
+    readonly isOptional?: true;
     /** its title names who waits there: held back until this */
     readonly revealWhen?: Condition;
 }

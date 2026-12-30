@@ -8,6 +8,7 @@ import { PLACES, TITLE_SCENE } from '../places.js';
 import { SAVE, STAGE_BITS, STAGE_BITS_BYTES } from '../save-block.js';
 import { goalCategory } from '../tools/goal-pins.js';
 import { sidePins } from '../tools/side-pins.js';
+import { played } from '../story/played.fixtures.js';
 import { STORY } from '../story/walkthrough.js';
 import { BUG_SPOTS } from './bugs.js';
 import { HEARTS } from './hearts.js';
@@ -66,6 +67,16 @@ describe('TP-20: the four lists', () => {
         expect(ticked('pieces-of-heart', state)).toHaveLength(3);
         expect(ticked('pieces-of-heart', state)).toEqual(expect.arrayContaining(['charlo', 'goats', 'cliff-chest']));
         expect(state.counters?.heartPiecesFound).toBe(3);
+    });
+
+    it('the cats wait for Ilia’s memory, not for the book that can be had without it', () => {
+        const isTold = (state: GameState) => {
+            const row = listed('pieces-of-heart', state).find(e => e.id === 'twenty-cats');
+            expect(row?.revealWhen).toBeDefined();
+            return row?.revealWhen !== undefined && evaluate(row.revealWhen, state) === 'met';
+        };
+        expect(isTold(played(['save-impaz', 'sky-book']))).toBe(false);
+        expect(isTold(played(['save-impaz', 'ilia-remembers']))).toBe(true);
     });
 
     it('a Poe goes by its switch, in the save and in the place Link is in; the count is the save’s own', () => {

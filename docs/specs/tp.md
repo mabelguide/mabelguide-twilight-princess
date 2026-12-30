@@ -33,7 +33,8 @@ and layouts only: no positions, maps, pictures or text of the game's.
 - **TP-14** Item, bug and fish pictures are the game's own, built from the player's disc.
 - **TP-15** Missions tells the main story in order, a chapter at a time, from the first day to the last fight, in
   words of our own. A step is done by its own moment in the save, or by any later one of its chapter that
-  can't come before it; so a missed bit never holds Next back, and Next never goes back to a done step.
+  can't come before it; so a missed bit never holds Next back, and Next never goes back to a done step. A step
+  the story goes on without (Ilia and the charm) is ticked by its own moment only, and never ends a chapter.
 - **TP-16** A boss's fall and what it leaves are two steps; what the game takes back (the food for the soup)
   doesn't undo one.
 - **TP-17** A chapter is held back until the one before it is over, and a boss's name until Link is in its room.

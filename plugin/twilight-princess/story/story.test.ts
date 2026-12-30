@@ -80,6 +80,24 @@ describe('TP-15: the main story, played by what the game writes', () => {
         expect(nextOf(afterWrites([...walkedIn, ...writesOf(id)]))).not.toBe(id);
     });
 
+    it('ends each chapter on a step the story needs, and goes on with every other one walked past', () => {
+        const optional = written.filter(s => s.isOptional).map(s => s.id);
+        expect(optional).toEqual(['ilia-remembers']);
+        for (const id of optional) expect(CHAPTER_ENDS).not.toContain(id);
+        const needed = tracked.filter(id => !optional.includes(id));
+        needed.forEach((id, i) => {
+            const state = played(needed.slice(0, i + 1));
+            const next = nextOf(state);
+            const after = needed[i + 1] ?? LAST;
+            /* one that can be walked past is still offered while its chapter runs */
+            const offered = tracked[tracked.indexOf(id) + 1] ?? LAST;
+            expect([after, offered], `after ${id}`).toContain(next);
+            for (const past of optional) expect(doneIn(state)).not.toContain(past);
+        });
+        expect(nextOf(played(needed))).toBe(LAST);
+        expect(nextOf(played(needed.slice(0, needed.indexOf('sky-book') + 1)))).toBe('book-to-shad');
+    });
+
     it.each(tracked)('goes on when %s left no mark', id => {
         const at = tracked.indexOf(id);
         const chapter = chapterOf(id);
@@ -87,7 +105,8 @@ describe('TP-15: the main story, played by what the game writes', () => {
         const later = chapter.steps.slice(chapter.steps.findIndex(s => s.id === id) + 1).find(s => s.done && !s.isLoose);
         if (!later) return expect(CHAPTER_ENDS).toContain(id);
         const upTo = tracked.slice(0, tracked.indexOf(later.id) + 1).filter(t => t !== id);
-        expect(doneIn(played(upTo))).toContain(id);
+        if (written.find(s => s.id === id)?.isOptional) expect(doneIn(played(upTo))).not.toContain(id);
+        else expect(doneIn(played(upTo))).toContain(id);
         const next = nextOf(played(upTo));
         expect(tracked.indexOf(next ?? '') > at || next === LAST, `${id} missed: Next is ${next}`).toBe(true);
     });

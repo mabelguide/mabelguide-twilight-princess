@@ -9,7 +9,7 @@ import { placeNamed, type StoryChapter, type StoryStep } from './step.js';
 /*
  * The main story from the first day to the last fight, a chapter for each stretch of it. What a step
  * says is done, it has from its own moment in the save, or from any later step of its chapter that
- * can't come first; the chapter's end closes them all. So one missed bit never holds Next back.
+ * can't come first; the chapter's end closes them all. A step the story goes on without is ticked by its own moment only. So one missed bit never holds Next back.
  */
 
 export const STORY: readonly StoryChapter[] = [
@@ -45,6 +45,7 @@ function endOf(chapter: StoryChapter): readonly Condition[] {
 function doneOf(chapter: StoryChapter, i: number): Condition | undefined {
     const own = chapter.steps[i]?.done;
     if (!own) return undefined;
+    if (chapter.steps[i]?.isOptional) return anyOf(own);
     const later = chapter.steps.slice(i + 1).flatMap(s => (s.isLoose ? [] : (s.done ?? [])));
     const all = new Map([...own, ...later].map(c => [JSON.stringify(c), c]));
     return anyOf([...all.values()]);
