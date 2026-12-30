@@ -141,7 +141,7 @@ as the lists are, and aren't there at all in a game not known to be the original
 - **Can be wrong:** Castle Town shows the streets the game's own map shows. The last steps out of a street, the
   steps down by Telma's Bar and a ledge in the East part aren't on it, so Link stands off the ground there.
 - **Can be wrong:** the boss's room of Snowpeak Ruins shows only its doorway: the arena's ice isn't in the ground file.
-- **Can be wrong:** Missions, for whoever skips a part of the story by a trick: Next goes back to the first part left open.
+- **Can be wrong:** Missions, for whoever skips a part of the story by a trick: Next goes back to the first part left open, and what was done past it is ticked once that part is over.
 - **Can be wrong:** Poe Souls, for whoever gets two souls of one Poe by a trick: the count is one over the rows ticked.
 - **Can be wrong:** Link below a room's lowest floor in a dungeon (at the bottom of a pit) may show on its highest.
 - **Not supported:** playing the US disc on a RetroArch Dolphin core built before 2026-10-23. It freezes: the picture stops, on the PC we

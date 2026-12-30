@@ -37,7 +37,7 @@ and layouts only: no positions, maps, pictures or text of the game's.
   the story goes on without (Ilia and the charm) is ticked by its own moment only, and never ends a chapter.
 - **TP-16** A boss's fall and what it leaves are two steps; what the game takes back (the food for the soup)
   doesn't undo one.
-- **TP-17** A chapter is held back until the one before it is over, also where a step of it is ticked early, and a boss's name until Link is in its room.
+- **TP-17** A chapter is held back until the one before it is over, also where a step of it was done early: that is ticked then, and a boss's name until Link is in its room.
   On the title and while a stage loads, nothing is named that a new game keeps back.
 - **TP-18** What a step's words ask for is in its needs, and no step tells a side: the Wii game and a mirrored
   mode swap them.

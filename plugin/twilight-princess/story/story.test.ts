@@ -200,7 +200,7 @@ describe('TP-17: what is held back', () => {
         });
     });
 
-    it('a chapter with a step ticked early, still until the one before is over', () => {
+    it('a chapter with a step done early, still until the one before is over: no tick, for the app names a chapter by one', () => {
         for (const [i, chapter] of STORY.entries()) {
             const [first] = chapter.steps;
             if (i === 0 || !first) continue;
@@ -209,6 +209,8 @@ describe('TP-17: what is held back', () => {
                 const state = afterWrites([...before, early.id].flatMap(writesOf));
                 if (isMet(walkthrough.chapters[i - 1]?.steps.at(-1)?.done, state)) continue;
                 expect(shown(state).chapters, early.id).not.toContain(chapter.id);
+                const ids = chapter.steps.map(s => s.id);
+                expect(doneIn(state).filter(id => ids.includes(id)), early.id).toEqual([]);
             }
         }
     });

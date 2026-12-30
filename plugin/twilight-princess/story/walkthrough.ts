@@ -47,8 +47,13 @@ function doneOf(chapter: StoryChapter, i: number): Condition | undefined {
     return anyOf([...all.values()]);
 }
 
-function stepOf(chapter: StoryChapter, step: StoryStep, i: number): Step {
-    const done = doneOf(chapter, i);
+function stepOf(chapter: StoryChapter, i: number, reached: Condition | undefined): Step {
+    const step = chapter.steps[i];
+    guard(step, `${chapter.id} has no step ${i}`);
+    const own = doneOf(chapter, i);
+    /* a step done ahead of the story is ticked once its chapter is reached: the app names any chapter
+     * with a tick in it, however far ahead */
+    const done = own && reached ? { all: [reached, own] } : own;
     const pinId = goalPinId(step);
     const place = step.goal?.in ?? step.place;
     return {
@@ -92,15 +97,15 @@ export function chapterReached(id: string): Condition {
 
 export const walkthrough: Walkthrough = {
     chapters: STORY.map((chapter, n) => {
-        const steps = chapter.steps.map((s, i) => stepOf(chapter, s, i));
         const before = STORY[n - 1];
+        const reached = before && anyOf(endOf(before));
+        const steps = chapter.steps.map((_, i) => stepOf(chapter, i, reached));
         return {
             id: chapter.id,
             title: chapter.title,
             locationId: placeNamed(chapter.place).id,
-            /* a chapter's title and steps tell what is coming: held back until the one before is over, also
-             * where a step of it is ticked early */
-            ...(before ? { revealWhen: anyOf(endOf(before)) } : {}),
+            /* a chapter's title and steps tell what is coming: held back until the one before is over */
+            ...(reached ? { revealWhen: reached } : {}),
             steps,
         };
     }),
