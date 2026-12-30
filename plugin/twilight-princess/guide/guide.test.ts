@@ -1,13 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-    createEvaluationContext,
-    evaluate,
     manualProblems,
     manualReachProblems,
     padSets,
     spoilerProblems,
-    type Condition,
     type GameState,
     type ReferenceEntry,
 } from '@gameslate/sdk';
@@ -22,10 +19,9 @@ import { FOE_EVIDENCE } from './foe-evidence.fixtures.js';
 import { BOSS_GUIDE, ENEMY_GUIDE } from './foes.js';
 import { ITEM_GUIDE } from './item-guide.js';
 import { manual, reference } from './manual.js';
+import { askersSaidTooSoon, isMet, itemsSaidTooSoon, linesTold, namesSaidTooSoon } from './told.fixtures.js';
 
 const { catalogue } = twilightPrincessPack;
-const isMet = (when: Condition | undefined, state: GameState): boolean =>
-    when !== undefined && evaluate(when, state, createEvaluationContext(catalogue, state)) === 'met';
 const named = (entries: readonly ReferenceEntry[], state: GameState): string[] =>
     entries.filter(e => !e.revealWhen || isMet(e.revealWhen, state)).map(e => e.title);
 const pagesIn = (state: GameState): string[] =>
@@ -55,6 +51,15 @@ describe('TP-27: the Manual', () => {
         expect(named(CONTROLS.entries, state)).not.toContain('The wolf’s moves');
         expect(named(CONTROLS.entries, state)).not.toContain('What the golden wolf taught');
         expect(ITEM_GUIDE.entries.filter(e => isMet(e.when, state)).map(e => e.title)).toEqual(held);
+        /* its words too: a tip, a note, a row's detail and what the row needs */
+        expect(linesTold(state)).toContain('Into a wall or a pole it knocks things down.');
+        expect(itemsSaidTooSoon(state)).toEqual([]);
+        expect(namesSaidTooSoon(state)).toEqual([]);
+    });
+
+    it('names who asks for things no sooner than Missions does, all through the story', () => {
+        const faults = MOMENTS.flatMap(([id]) => askersSaidTooSoon(upTo(id)).map(s => `before ${id}: ${s}`));
+        expect(faults).toEqual([]);
     });
 });
 
@@ -98,11 +103,19 @@ describe('TP-28: enemies and bosses', () => {
     it.runIf(decomp)('finds each fact in the source', () => {
         const missing = Object.entries(FOE_EVIDENCE).flatMap(([id, facts]) =>
             facts.flatMap(([file, says]) => {
-                const at = join(decomp ?? '', 'src/d/actor', `d_a_${file}.cpp`);
+                const at = join(decomp ?? '', 'src/d/actor', file.includes('.') ? file : `d_a_${file}.cpp`);
                 return existsSync(at) && says.test(readFileSync(at, 'utf8')) ? [] : [`${id}: ${file} ${says}`];
             }),
         );
         expect(missing).toEqual([]);
+    });
+    it.runIf(decomp)('rests on nothing that most enemies’ files say', () => {
+        const dir = join(decomp ?? '', 'src/d/actor');
+        const files = readdirSync(dir).filter(f => /^d_a_[be]_/.test(f)).map(f => readFileSync(join(dir, f), 'utf8'));
+        const idle = Object.entries(FOE_EVIDENCE).flatMap(([id, facts]) =>
+            facts.filter(([, says]) => files.filter(text => says.test(text)).length > files.length / 2).map(([, says]) => `${id}: ${says}`),
+        );
+        expect(idle).toEqual([]);
     });
 });
 

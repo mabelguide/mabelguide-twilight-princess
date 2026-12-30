@@ -32,7 +32,7 @@ const screens: ReferenceRow[] = [
     { label: 'Open the map', detail: 'The first press brings the small map back if it was put away.', buttons: ['dpad'], withDirection: 'right' },
     { label: 'Put the small map away', detail: 'Press again without it, and the full map opens.', buttons: ['dpad'], withDirection: 'left' },
     { label: 'Set an item', detail: 'On the button you press, while the ring of items is open.', buttons: ['X', 'Y'], when: ['in a menu'] },
-    { label: 'Join two items', detail: 'With one of the pair set and the ring on the other: bombs go on arrows, and a far-seeing eye on the bow. Again takes them apart.', buttons: ['R'], when: ['in a menu'] },
+    { label: 'Join two items', detail: 'With one of a pair set and the ring on the other. Again takes them apart.', buttons: ['R'], when: ['in a menu'] },
     { label: 'Go straight to an item', detail: 'With the ring open, point the stick at it instead of turning round to it.', buttons: ['L'], with: ['stick'], when: ['held', 'in a menu'] },
     { label: 'Read about an item', detail: 'The ring says what the thing it is on does.', buttons: ['A'], when: ['in a menu'] },
 ];
@@ -44,7 +44,7 @@ const moves: ReferenceRow[] = [
     { label: 'Spin attack', detail: 'Hold until the blade is ready, then let go. Turning the stick once round and pressing is quicker.', buttons: ['B'], when: ['held'] },
     { label: 'Put the sword away', detail: 'Stand still with nothing near.', buttons: ['A'], when: ['standing still'] },
     { label: 'Swim faster', detail: 'One stroke at a time, on the surface.', buttons: ['A'], when: ['in water'] },
-    { label: 'Swim under water', detail: 'In the Zora Armor: dive, then hold it and steer with the stick.', buttons: ['A'], when: ['held', 'in water'], needs: ['zora-armor'] },
+    { label: 'Swim under water', detail: 'Dive, then hold it and steer with the stick.', buttons: ['A'], when: ['held', 'in water'], needs: ['zora-armor'], revealWhen: { has: 'zora-armor' } },
 ];
 const taught = (label: SkillName, row: Omit<ReferenceRow, 'label' | 'revealWhen'>): ReferenceRow => ({
     label,

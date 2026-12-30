@@ -5,6 +5,9 @@
  */
 export type Evidence = readonly [file: string, says: RegExp];
 
+/** A spin's blow reaches all round Link, and is a strong one. */
+const SPIN: Evidence = ['d_a_alink_cut.inc', /setCylAtParam\(getSwordAtType\(\), dCcG_At_Spl_UNK_1, 3, dCcD_SE_SWORD, 3,/];
+
 export const FOE_EVIDENCE: Readonly<Record<string, readonly Evidence[]>> = {
     bokoblin: [['e_oc', /AT_TYPE_ARROW/], ['e_oc', /AT_TYPE_BOMB/]],
     keese: [['e_ba', /AT_TYPE_SLINGSHOT/], ['e_ba', /AT_TYPE_SHIELD_ATTACK/], ['e_ba', /AT_TYPE_WOLF_ATTACK/]],
@@ -26,8 +29,16 @@ export const FOE_EVIDENCE: Readonly<Record<string, readonly Evidence[]>> = {
     toadpoli: [['e_tk', /AT_TYPE_HOOKSHOT\)\) \{\s*i_this->mAction = ACT_TK_FIND/]],
     tektite: [['e_tt', /AT_TYPE_ARROW/]],
     guay: [['e_ge', /AT_TYPE_ARROW/], ['e_ge', /AT_TYPE_SHIELD_ATTACK/]],
-    kargarok: [['e_kr', /health/]],
-    stalhound: [['e_sh', /health/]],
+    kargarok: [
+        ['arrow', /AT_TYPE_ARROW, 0x2,/],
+        ['e_kr', /mAttackPower == 0\) \{\s*i_this->mCurAction = 3;[\s\S]{0,500}\} else \{[\s\S]{0,500}i_this->mCurAction = 9;/],
+        ['e_kr', /static void e_kr_atack_move[\s\S]{0,1800}field_0x678 = playerActor->current\.pos;/],
+    ],
+    stalhound: [
+        ['e_sh', /hourOfDay <= 4 \|\| hourOfDay >= 19/],
+        ['e_sh', /health <= 0\) \{\s*i_this->field_0x676 = 11;[\s\S]{0,400}\} else \{\s*i_this->field_0x676 = 10;/],
+        SPIN,
+    ],
     lizalfos: [['e_dn', /CUT_TYPE_HEAD_JUMP/], ['e_dn', /AT_TYPE_HOOKSHOT/]],
     helmasaur: [['e_mm_mt', /HOOKSHOT/i]],
     chu: [['e_sm2', /static f32 size_get/]],
@@ -35,16 +46,27 @@ export const FOE_EVIDENCE: Readonly<Record<string, readonly Evidence[]>> = {
     'shell-blade': [['e_sb', /AT_TYPE_BOMB/], ['e_sb', /AT_TYPE_HOOKSHOT/]],
     bari: [['e_dk', /mCoreSphere\.ChkTgHit\(\)/]],
     skullfish: [['e_sg', /AT_TYPE_HOOKSHOT\)\) \{\s*i_this->mAction = ACT_DROP/]],
-    leever: [['e_rb', /health/]],
+    leever: [['e_rb', /\(0x10000 \/ target_info_count\) \* i/], ['e_rb', /i_this->health = 1;/], SPIN],
     poe: [['e_po', /checkNowWolfEyeUp/], ['e_po', /AT_TYPE_WOLF_ATTACK/]],
-    stalkin: [['e_bs', /health/]],
+    /* a spin's 3 is 30 here, and the Master Sword doubles it */
+    stalkin: [
+        ['e_bs', /i_this->health = 40;/],
+        ['e_bs', /atInfo\.mPowerType = 4;/],
+        ['../d_cc_uty.cpp', /checkMasterSwordEquip\(\)\) \{\s*i_AtInfo->mAttackPower \*= 2;/],
+        SPIN,
+    ],
     bubble: [['e_bu', /AT_TYPE_HOOKSHOT/]],
     stalfos: [['e_sf', /AT_TYPE_BOMB/]],
     'redead-knight': [['e_gi', /health = 0;/], ['e_gi', /mAttackPower <= 1/]],
     'ghoul-rat': [['e_nz', /AT_TYPE_WOLF_CUT_TURN/]],
     moldorm: [['e_sw', /AT_TYPE_HOOKSHOT/]],
     'poison-mite': [['e_bug', /getKandelaarFlamePos\(\)/]],
-    'white-wolfos': [['e_ww', /health/]],
+    'white-wolfos': [
+        ['e_ww', /createWolf\(sp3C, 1\);\s*field_0x6c8\+\+;/],
+        ['e_ww', /BCK_WW_APPEAR,[\s\S]{0,400}setAppearEffect\(\);/],
+        ['e_ww', /setBck\(BCK_WW_JUMPATTACKA/],
+        SPIN,
+    ],
     'ice-keese': [['e_ba', /AT_TYPE_SLINGSHOT/]],
     freezard: [['e_fb', /AT_TYPE_IRON_BALL/]],
     'mini-freezard': [['e_fz', /AT_TYPE_IRON_BALL/]],
@@ -54,11 +76,28 @@ export const FOE_EVIDENCE: Readonly<Record<string, readonly Evidence[]>> = {
     dynalfos: [['e_mf', /CUT_TYPE_GUARD_ATTACK/], ['e_mf', /CUT_TYPE_HEAD_JUMP/]],
     peahat: [['e_ph', /ChkAtType\(AT_TYPE_HOOKSHOT\)/]],
     ook: [['e_mk', /BCK_MK_FALL/]],
-    diababa: [['b_bq', /health/]],
-    'king-bulblin': [['e_rdb', /health/]],
+    diababa: [
+        ['nbomb', /ChkAtType\(AT_TYPE_BOOMERANG\)\) \{[\s\S]{0,300}procBoomerangMoveInit\(i_hitObj\)/],
+        ['b_bh', /dBomb_c::checkBombActor[\s\S]{0,300}abs\(\) < 200\.0f/],
+        ['b_bq', /mHitType == 2\) \{\s*i_this->mAction = ACTION_DAMAGE;/],
+        ['b_bq', /\} else if \(i_this->field_0x6de == 0 && i_this->mCcCoreSph\.ChkTgHit\(\)\)/],
+    ],
+    'king-bulblin': [
+        ['e_wb', /onSingleBoarAvoid\(\)/],
+        ['e_rd', /actor_set == ACTOR_SET_IKKI\) \{\s*boar->lap_num\+\+;/],
+        ['e_rd', /actor_set == ACTOR_SET_IKKI2\) \{[\s\S]{0,300}ChkAtType\(AT_TYPE_ARROW\)[\s\S]{0,500}boar->lap_num\+\+;/],
+        ['e_rd', /mHitType == 1\) \{\s*anm_init\(i_this, e_rdb_class::BCK_RB_RGUARD_F/],
+        ['e_rdb', /e_rdb_attack\(i_this\);\s*sVar1 = 1;\s*sVar3 = 0;/],
+        ['e_rdb', /if \(\(s8\)sVar3\) \{[\s\S]{0,2200}mAction = ACTION_DEFENCE;/],
+    ],
     dangoro: [['e_gob', /checkEquipHeavyBoots/i]],
     fyrus: [['e_fm', /setFmChainPos/], ['e_fm', /checkEquipHeavyBoots/i]],
-    'deku-toad': [['e_dt', /health/]],
+    'deku-toad': [
+        ['e_ot', /setActionMode\(ACT_BORN, 0\)/],
+        ['e_dt', /current\.pos\.x = player_pos\.x \+ player_offset\.x;[\s\S]{0,2200}onPressedDamage\(/],
+        ['e_dt', /case 7:\s*if \(mpMorf->isStop\(\)\) \{\s*setActionMode\(ACT_DOWN, 0\)/],
+        ['e_dt', /else if \(!mLinkPressed\) \{\s*mTongueCcSph\[0\]\.OnTgSetBit\(\)/],
+    ],
     morpheel: [['b_ob', /AT_TYPE_HOOKSHOT/], ['b_ob', /CUT_TYPE_FINISH_STAB/]],
     'death-sword': [['e_vt', /mRopesEnabled/], ['e_vt', /checkNowWolfEyeUp/]],
     stallord: [['b_ds', /AT_TYPE_SPINNER/]],

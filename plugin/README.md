@@ -27,6 +27,8 @@ for the very program on that disc: the disc's own `main.dol`, taken out by its h
 and hashed with Python's `hashlib` on 2026-12-30, is `4997d93b9692620c40e90374a0f1dbf0e4889395`, the sha1 zeldaret/tp's
 `config/GZ2E01/build.sha1` gives its `framework.dol` (commit `36575911`). Its fields are where the console's own compiler target puts them
 (`tools/probes/tp-probe.mjs`, `plugin/twilight-princess/gamecube/builds.ts`). Everything past that is shared with the port.
+**`GZ2E01.00` can freeze in play, and it isn't the app:** RetroArch's Dolphin core built before 2026-10-23 stops this game by itself
+(Limitations, below).
 
 The maps are built from the player's own US GameCube disc image (a plain `.iso`, the one Dusklight plays
 from): 99 places, in a minute or two, and the pictures of the items, bugs and fish.
@@ -77,7 +79,7 @@ In a shuffled game, or one that can't be told, they tick what is found and name 
 to be lost for good: neither guide we checked against names one, and what has to wait says for what. The Hidden Skills
 come in one order, whichever golden wolf is met first, so no row ties a skill to a stone.
 
-Checked on 2026-12-29 against 87 shared practice saves, read as files: the pieces ticked fit the hearts' maximum in every
+Checked on 2026-12-30 against 87 shared practice saves, read as files: the pieces ticked fit the hearts' maximum in every
 one, and the Poes ticked are the save's own count in 85. The other two hold one soul more than the Poes beaten. Fused Shadows and Mirror Shards aren't named until the first is
 held.
 
@@ -101,10 +103,12 @@ can't be told, the app holds the steps and their marks back.
 Most steps end at a spot on the Map, found on the player's disc: the person to talk to, the chest, the way out
 or the boss's door. It is marked while the step is Next.
 
-Checked on 2026-12-29 against 87 shared practice saves from the whole game (read as files, not in the game):
-Next is the first open step in every one. They come from a speedrun's route, so 15 steps are in none of them by their own moment,
-only closed by a later one: the wooden sword, the sword lesson, lending the sword, the gate key, Gor Ebizo's key
-shard, following Ilia, Lakebed's big key, the pumpkin, the cheese, and the six letters of the Sky Book.
+Checked on 2026-12-30 against 87 shared practice saves from the whole game (read as files, not in the game):
+in 63 every step before Next is ticked and none after it. The other 24 did a later part of the story first, as a speedrun does;
+there Next is the first part left open. 15 steps are in none of the 87 by their own moment, only closed by a later one:
+the wooden sword, the sword lesson, lending the sword, the gate key, Gor Ebizo's key shard, following Ilia, Lakebed's
+big key, the pumpkin, the cheese, and the six letters of the Sky Book. In all 24 saves past Ilia's charm she has it, so a
+story that goes on without it is in none of them.
 No save sits between the two phantom fights in the Palace of Twilight, so which mark is which win is the
 decompilation's word: the saves have neither or both.
 
@@ -137,6 +141,10 @@ as the lists are, and aren't there at all in a game not known to be the original
 - **Can be wrong:** Missions, for whoever skips a part of the story by a trick: Next goes back to the first part left open.
 - **Can be wrong:** Poe Souls, for whoever gets two souls of one Poe by a trick: the count is one over the rows ticked.
 - **Can be wrong:** Link below a room's lowest floor in a dungeon (at the bottom of a pit) may show on its highest.
+- **Not supported:** playing the US disc on a RetroArch Dolphin core built before 2026-10-23. It freezes: the picture stops, on the PC we
+  tried within two minutes, and the game has to be started again. It isn't the app: it does so with the app off, and Wind Waker does it
+  too. The core's makers fixed the cause on 2026-10-23, so update the core first. We haven't played on a newer one yet. The PC
+  port isn't touched by this.
 - **Not supported:** the Wii game, discs other than the US GameCube one (to play or for the maps), and any Dusklight release not listed above.
 - **Not supported:** the disc in Dolphin by itself: the app reads the console's memory from RetroArch's Dolphin core only.
 
@@ -167,7 +175,8 @@ as the lists are, and aren't there at all in a game not known to be the original
   for a graphics loop that missed its request to stop; libretro/dolphin fixed that on 2026-10-23 (commit `d3ca3028d5`), and
   the core tried was built in 2024. Wind Waker froze the same way. Held to one processor core, with its CPU thread on the
   "batch" policy, the emulator ran 9 times without a freeze: five of three minutes without the app, four of about two with it.
-- Not seen on the disc: a run longer than about three minutes.
+- Not seen on the disc: a run longer than about three minutes, a core with the fix, Link as a wolf, a randomizer's game, the way from one
+  stage to another in play, and a row of a list, a quest or a story step ticking as it is done (a chest's pin is all that was).
 - 2026-12-29, Linux 2.0.4 and 2.0.3, headless, by recipes written before the run: Link's place and heading,
   stage and room, hearts, rupees and the chests' bits agreed with the game's screen in Hyrule Castle, City in the
   Sky and an arena of Arbiter's Grounds. That run read them with a probe, not with this plugin.

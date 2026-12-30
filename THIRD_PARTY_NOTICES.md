@@ -46,6 +46,37 @@ keeps the game's state, and the places' names:
 
 Its bundled mods carry no licence: nothing is taken from them.
 
+## encounter/aurora
+
+https://github.com/encounter/aurora (MIT, Copyright (c) 2022 Luke Street), the library Dusklight reads a pad through. Followed for which
+of a PC pad's buttons is taken for which of the GameCube's:
+
+- `plugin/twilight-princess/guide/how-it-works.ts`: Dusklight's buttons (`lib/dolphin/pad/pad.cpp`).
+
+```
+The MIT License
+
+Copyright (c) 2022 Luke Street
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## zeldaret/tww
 
 https://github.com/zeldaret/tww (CC0 1.0 Universal), the decompilation of The Wind Waker, by way of
@@ -54,7 +85,7 @@ gameslate-gamecube, whose reader this is a copy of:
 - `plugin/gamecube/rarc.ts`: the RARC archive layout (`JKRArchive.h`).
 - `plugin/gamecube/bti.ts`: the texture header and formats (`JUTTexture.h`).
 
-## The licence of all three
+## The licence of zeldaret/tp, TwilitRealm/dusklight and zeldaret/tww
 
 ```
 Creative Commons Legal Code

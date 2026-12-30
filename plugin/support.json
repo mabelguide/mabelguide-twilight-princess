@@ -20,7 +20,7 @@
     },
     {
       "id": "GZ2E01.00",
-      "label": "GameCube, US disc, in RetroArch's Dolphin core",
+      "label": "GameCube, US disc, in RetroArch's Dolphin core (one built before 2026-10-23 can freeze by itself)",
       "verification": "shared_save"
     }
   ],

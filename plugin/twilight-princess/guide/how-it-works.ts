@@ -1,4 +1,4 @@
-/*! Derived from zeldaret/tp (CC0-1.0): how the game keeps its tears, souls, bugs, warps and clock (d_a_obj_drop.cpp, d_a_e_po.cpp, d_meter_map.cpp, d_kankyo.cpp); and from TwilitRealm/dusklight (CC0-1.0): what a pad's buttons are taken for (extern/aurora, pad.cpp) */
+/*! Derived from zeldaret/tp (CC0-1.0): how the game keeps its tears, souls, bugs, warps and clock (d_a_obj_drop.cpp, d_a_e_po.cpp, d_meter_map.cpp, d_kankyo.cpp); and from encounter/aurora (MIT, Copyright (c) 2022 Luke Street), the library Dusklight reads a pad through: what a pad's buttons are taken for (pad.cpp) */
 import type { ReferenceEntry, ReferenceSection } from '@gameslate/sdk';
 import { eventSet } from '../save-flags.js';
 import { FIRST_WOLF, TURNS_AT_WILL } from './controls.js';
@@ -14,15 +14,15 @@ const ENTRIES: readonly ReferenceEntry[] = [
     {
         id: 'works-poes',
         title: 'Ghosts and their souls',
-        summary: 'A Poe carries one soul, and only a wolf can take it. There are 60, and Jovani pays for 20 and for them all.',
+        summary: 'A Poe carries one soul, and only a wolf can take it. There are 60, and someone pays for 20 and for them all.',
         notes: ['Outdoors most come only at night. In dungeons and caves they are always there.', 'A Poe whose soul you have never comes back.'],
         revealWhen: { any: [{ counter: 'poeSouls', gte: 1 }, eventSet(0x0c02)] },
     },
     {
         id: 'works-bugs',
         title: 'Golden bugs',
-        summary: 'Twelve kinds, two of each. They glitter, and you can hear them. Agitha pays for each one, and more for a pair.',
-        notes: ['The Gale Boomerang and the Clawshot fetch the ones out of reach.', 'A bug you’ve given stays counted.'],
+        summary: 'Twelve kinds, two of each. They glitter, and you can hear them. Someone will pay for each one, and more for a pair.',
+        notes: ['Some sit too high to reach. What flies out and comes back can bring them down.', 'A bug you’ve given stays counted.'],
     },
     {
         id: 'works-warping',
