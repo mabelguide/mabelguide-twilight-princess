@@ -10,6 +10,7 @@ import {
 } from '@gameslate/sdk';
 import { describe, expect, it } from 'vitest';
 import { findLocalEnv } from '../../../tools/local-env.mjs';
+import { HIDDEN_SKILLS } from '../collection.js';
 import { twilightPrincessPack } from '../pack.js';
 import { TITLE_SCENE } from '../places.js';
 import { afterWrites, played, read } from '../story/played.fixtures.js';
@@ -19,7 +20,7 @@ import { FOE_EVIDENCE } from './foe-evidence.fixtures.js';
 import { BOSS_GUIDE, ENEMY_GUIDE } from './foes.js';
 import { ITEM_GUIDE } from './item-guide.js';
 import { manual, reference } from './manual.js';
-import { askersSaidTooSoon, isMet, itemsSaidTooSoon, linesTold, namesSaidTooSoon } from './told.fixtures.js';
+import { askersSaidTooSoon, isMet, itemsSaidTooSoon, linesTold, namesSaidTooSoon, waysSaidTooSoon } from './told.fixtures.js';
 
 const { catalogue } = twilightPrincessPack;
 const named = (entries: readonly ReferenceEntry[], state: GameState): string[] =>
@@ -61,6 +62,11 @@ describe('TP-27: the Manual', () => {
         const faults = MOMENTS.flatMap(([id]) => askersSaidTooSoon(upTo(id)).map(s => `before ${id}: ${s}`));
         expect(faults).toEqual([]);
     });
+
+    it.each(['enemies', 'bosses', 'item-guide', 'how-it-works'])('names no tool, shape or skill Link has not got, all through the story: %s', page => {
+        const faults = [...MOMENTS.map(([id]) => upTo(id)), played(MOMENTS.map(([id]) => id))].flatMap(s => waysSaidTooSoon(page, s));
+        expect([...new Set(faults)]).toEqual([]);
+    });
 });
 
 describe('TP-28: enemies and bosses', () => {
@@ -80,11 +86,34 @@ describe('TP-28: enemies and bosses', () => {
         expect(foes.filter(e => JSON.stringify(e.when) !== JSON.stringify(e.revealWhen)).map(e => e.id)).toEqual([]);
     });
 
+    const roomWrites = [
+        ...Array.from({ length: 64 }, (_, table) => Array.from({ length: 64 }, (__, room) => `r${table}.${room}`)).flat(),
+        'e0780', 'e1380', 'e0708',
+    ];
+    const everyRoom = afterWrites(roomWrites);
+    const everything: GameState = {
+        ...afterWrites([...roomWrites, 'e0501', ...Object.values(HIDDEN_SKILLS).map(no => `e${no.toString(16)}`)]),
+        inventory: catalogue.items.map(i => i.id),
+    };
+    it('names no tool that isn’t held, whatever order the things come in', () => {
+        expect(everyRoom.inventory).not.toContain('slingshot');
+        expect(['enemies', 'bosses'].flatMap(page => waysSaidTooSoon(page, everyRoom))).toEqual([]);
+        /* the first enemies can be met before there is a wolf to speak of */
+        const early = afterWrites(['r6.5']);
+        expect(named(ENEMY_GUIDE.entries, early)).toEqual(['Bokoblin', 'Keese', 'Deku Baba']);
+        expect(waysSaidTooSoon('enemies', early)).toEqual([]);
+    });
+
+    it('says what a tool adds once it is held', () => {
+        const withTool: GameState = { ...everyRoom, inventory: [...(everyRoom.inventory ?? []), 'gale-boomerang'] };
+        const added = linesTold(withTool).filter(line => !linesTold(everyRoom).includes(line));
+        expect(added).toContain('Stuns it, and then a cut ends it.');
+        const locked = foes.flatMap(e => (e.rows ?? []).filter(r => !isMet(r.revealWhen, everything)).map(r => `${e.id}: ${r.label}`));
+        expect(locked).toEqual([]);
+        expect(foes.flatMap(e => (e.rows ?? []).filter(r => r.revealWhen === undefined))).toEqual([]);
+    });
+
     it('names every one of them by some room or moment the save tells', () => {
-        const everyRoom = afterWrites([
-            ...Array.from({ length: 64 }, (_, table) => Array.from({ length: 64 }, (__, room) => `r${table}.${room}`)).flat(),
-            'e0780', 'e1380', 'e0708',
-        ]);
         expect(foes.filter(e => !isMet(e.revealWhen, everyRoom)).map(e => e.title)).toEqual([]);
     });
 

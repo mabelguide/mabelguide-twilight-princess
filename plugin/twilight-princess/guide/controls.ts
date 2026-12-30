@@ -14,7 +14,8 @@ import { ROOMS_OF } from '../story/step.js';
 export const FIRST_WOLF: Condition = been(ROOMS_OF.sewers, 0);
 /** He turns into one when he likes, and is taken from place to place. */
 export const TURNS_AT_WILL: Condition = eventSet(EVENTS.shadowCrystal);
-const RIDER_HAS_HER_FIELD: Condition = eventSet(0x0501);
+/** She fights beside the wolf from here on. */
+export const RIDER_HAS_HER_FIELD: Condition = eventSet(0x0501);
 
 const buttons: ReferenceRow[] = [
     { label: 'Move', detail: 'Tilt it a little to walk, all the way to run.', buttons: ['stick'] },

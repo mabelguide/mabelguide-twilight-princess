@@ -62,6 +62,9 @@ and layouts only: no positions, maps, pictures or text of the game's.
   for things is named no sooner than Missions names them.
 - **TP-28** Each enemy and boss has how to beat it, in up to three short sentences of our own that name no place. Its name
   and its card wait until Link has been in a room that holds it, and each tip rests on the game's own code.
-- **TP-29** Each item says what it does once it is held, under the name Items gives it.
+  The tip says what works with a sword and a shield; what a tool, a skill or the wolf adds is a line of its own, there once
+  Link has it. So no page names one he hasn't got, all through the story and in any order.
+- **TP-29** Each item says what it does once it is held, under the name Items gives it. What another thing adds
+  to it, and a kind of bomb, waits for that too.
 - **TP-30** Controls shows the GameCube's pad, a set of buttons for each thing Link may be doing, and says which of a
   PC pad's buttons Dusklight takes for each. The wolf's wait for the wolf, and a hidden skill for its lesson.

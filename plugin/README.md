@@ -88,7 +88,8 @@ held.
 Five pages, in our own words: Controls (the GameCube's pad, a set of buttons for each thing Link may be doing, and where
 Dusklight puts them on a PC's pad), Items (what each thing you hold does), Enemies and Bosses (how to beat each), and
 How it works. An enemy's name shows once Link has been in a room that holds it, a boss's once he has walked in on it, and
-a hidden skill once it is learned; a page with nothing to tell yet is left out. The facts are the game's own code's; only
+a hidden skill once it is learned. What a tool, a hidden skill or the wolf adds to a tip shows once Link has it; before that
+the tip gives what works with a sword and a shield. A page with nothing to tell yet is left out. The facts are the game's own code's; only
 Controls has been opened beside the real game, and no tip has been tried in a fight. There are no pictures of enemies, no list of who is who and no story so
 far. Dusklight's own extra buttons, and keys the player sets there, aren't read.
 

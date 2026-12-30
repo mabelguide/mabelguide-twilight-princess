@@ -17,8 +17,11 @@ interface Guide {
     /** the picture of a thing with several slots in Items, none of which is it */
     readonly icon?: string;
 }
+const holdsAny = (ids: readonly string[]): Condition => ({ any: ids.map(has => ({ has })) });
+const BOTTLES = BOTTLE_SLOTS.map((_, i) => bottleId(i + 1));
+const BAGS = BAG_SLOTS.map((_, i) => bagId(i + 1));
 const entry = ({ id, title, summary, rows, held = [id], icon }: Guide): ReferenceEntry => {
-    const isHeld: Condition = { any: held.map(has => ({ has })) };
+    const isHeld = holdsAny(held);
     return { id: `item-${id}`, title, ...(icon ? { icon } : { item: id }), summary, ...(rows ? { rows } : {}), when: isHeld, done: isHeld };
 };
 const it = (id: string, title: string, summary: string): Guide => ({ id, title, summary });
@@ -29,12 +32,18 @@ const GUIDES: readonly Guide[] = [
     it('dominion-rod', 'Dominion Rod', 'Throws a light into an empty statue. It then walks as you walk, and a big one swings its hammer when you swing the rod.'),
     it('ball-and-chain', 'Ball and Chain', 'Hold to swing it round, let go to throw. It breaks ice and armour, and few foes stand up to one hit. You walk slowly with it in hand.'),
     it('spinner', 'Spinner', 'A top to ride. It holds to the rails in walls, floats over soft sand and turns the slots it fits. Its own button or the sword’s gets you off.'),
-    it('bow', "Hero's Bow", 'Hold to aim, let go to shoot. Join bombs to the arrows on the item ring for a shot that blows up.'),
+    {
+        ...it('bow', "Hero's Bow", 'Hold to aim, let go to shoot.'),
+        rows: [{ label: 'With bombs', detail: 'Join them to the arrows on the item ring for a shot that blows up.', revealWhen: holdsAny(BAGS) }],
+    },
     it('iron-boots', 'Iron Boots', 'Heavy as you like: you sink in water, stand firm when pushed, weigh a switch down and walk on magnetic iron. The same button takes them off.'),
     it('gale-boomerang', 'Gale Boomerang', 'Flies on a wind that turns vanes, puts fires out and carries small things back. Hold to aim, and mark up to five things for it to visit in turn.'),
     it('lantern', 'Lantern', 'Lights torches, burns webs and shows the way in the dark. It burns oil the whole time it is lit, so put it out when you can see.'),
     it('slingshot', 'Slingshot', 'Shoots seeds a fair way. Good for things that hang and small things that fly; a big foe barely feels it.'),
-    it('fishing-rod', 'Fishing Rod', 'Cast into any water, from the bank too. Join bait from a bottle on the item ring for a better bite.'),
+    {
+        ...it('fishing-rod', 'Fishing Rod', 'Cast into any water, from the bank too.'),
+        rows: [{ label: 'With bait', detail: 'Join what a bottle holds to it on the item ring for a better bite.', revealWhen: holdsAny(BOTTLES) }],
+    },
     it('coral-earring', 'Coral Earring', 'A hook on the rod. One kind of fish will take nothing else.'),
     it('hawkeye', 'Hawkeye', 'Looks a long way off. Joined to the bow on the item ring, it aims as far.'),
     it('aurus-memo', "Auru's Memo", 'A note to show. Fyer, who runs the cannon by the lake, will know what it asks.'),
@@ -53,7 +62,7 @@ const GUIDES: readonly Guide[] = [
         icon: 'empty-bottle',
         title: 'Bottles',
         summary: 'Scoop up what you find, or have a shop fill one. An empty bottle can hold any of these.',
-        held: BOTTLE_SLOTS.map((_, i) => bottleId(i + 1)),
+        held: BOTTLES,
         rows: [
             { label: 'Red Potion, Red Chu Jelly', detail: 'Fills eight hearts.' },
             { label: 'Blue Potion, Blue Chu Jelly, Hot Springwater', detail: 'Fills every heart. The springwater cools, and is then plain water.' },
@@ -72,11 +81,11 @@ const GUIDES: readonly Guide[] = [
         icon: 'bomb-bag',
         title: 'Bombs',
         summary: 'A bag holds one kind at a time. Set it down or throw it; joined to the bow, the arrow carries it.',
-        held: BAG_SLOTS.map((_, i) => bagId(i + 1)),
+        held: BAGS,
         rows: [
             { label: 'Bombs', detail: 'Go off after a moment. Water puts them out.' },
-            { label: 'Water Bombs', detail: 'The same, and they work under water too.' },
-            { label: 'Bomblings', detail: 'Walk off the way you face, and go off at the first thing they meet.' },
+            { label: 'Water Bombs', detail: 'The same, and they work under water too.', revealWhen: holdsAny(BAGS.map(bag => `${bag}-water-bombs`)) },
+            { label: 'Bomblings', detail: 'Walk off the way you face, and go off at the first thing they meet.', revealWhen: holdsAny(BAGS.map(bag => `${bag}-bomblings`)) },
         ],
     },
     it('wooden-sword', 'Wooden Sword', 'For practice. It hits as a sword does, with less behind it.'),
