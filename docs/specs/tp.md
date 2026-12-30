@@ -59,7 +59,7 @@ and layouts only: no positions, maps, pictures or text of the game's.
 - **TP-27** The Manual's pages: Controls, Items, Enemies, Bosses, How it works. A page of things not met or not
   held is left out, and the title and a new game name nothing to come.
 - **TP-28** Each enemy and boss has how to beat it, in up to three short sentences of our own that name no place. Its name
-  waits until Link has been in a room that holds it, and each tip rests on the game's own code.
+  and its card wait until Link has been in a room that holds it, and each tip rests on the game's own code.
 - **TP-29** Each item says what it does once it is held, under the name Items gives it.
 - **TP-30** Controls shows the GameCube's pad, a set of buttons for each thing Link may be doing, and says which of a
   PC pad's buttons Dusklight takes for each. The wolf's wait for the wolf, and a hidden skill for its lesson.

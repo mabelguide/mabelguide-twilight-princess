@@ -114,13 +114,15 @@ const BOSSES: readonly Foe[] = [
     foe('ganondorf', 'Ganondorf', LAST_FIELD, 'Only the sword counts. When the blades lock, hammer A. Once he is down for long enough, end it.'),
 ];
 
-const entry = ({ id, title, tip, met }: Foe): ReferenceEntry => ({ id: `foe-${id}`, title, summary: tip, revealWhen: met });
+/* left out until met, so an early game isn't a column of forty blank cards; and held back too, for a state that can't
+ * say, where an entry left out by `when` alone would be drawn */
+const entry = ({ id, title, tip, met }: Foe): ReferenceEntry => ({ id: `foe-${id}`, title, summary: tip, when: met, revealWhen: met });
 
 export const ENEMY_GUIDE: ReferenceSection = {
     id: 'enemies',
     title: 'Enemies',
     badge: '',
-    intro: 'How to beat what you’ve met. A name shows once you have been where it lives.',
+    intro: 'How to beat what you’ve met. More come as you go where they live.',
     entries: ENEMIES.map(entry),
 };
 export const BOSS_GUIDE: ReferenceSection = {

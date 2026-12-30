@@ -71,6 +71,10 @@ describe('TP-28: enemies and bosses', () => {
         expect(told.map(p => p.split(':')[0])).toEqual(['reference foe-phantom-zant', 'reference foe-zants-hand']);
     });
 
+    it('lists only what is met: no blank card for the rest', () => {
+        expect(foes.filter(e => JSON.stringify(e.when) !== JSON.stringify(e.revealWhen)).map(e => e.id)).toEqual([]);
+    });
+
     it('names every one of them by some room or moment the save tells', () => {
         const everyRoom = afterWrites([
             ...Array.from({ length: 64 }, (_, table) => Array.from({ length: 64 }, (__, room) => `r${table}.${room}`)).flat(),
